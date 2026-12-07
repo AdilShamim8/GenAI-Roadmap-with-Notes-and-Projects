@@ -109,6 +109,20 @@ def stream_response(messages):
 - ❌ **SLOs that assume provider latency is constant.** Budget for the vendor's p95 as a monitored dependency.
 - ❌ **Fixing decode time with tuning.** Serial autoregression only shrinks with fewer output tokens or a faster tier.
 
+## Decision framework
+
+The lever follows the metric that's broken:
+
+| Broken metric | Levers that actually work |
+|--------------|---------------------------|
+| TTFT p95 | Prompt caching (skips cached-prefix prefill, 30–60%), shorter system prompt, colocate/CDN edge |
+| TPS / decode time | Fewer output tokens, faster-decoding model tier — you cannot buy parallel decode from an API |
+| End-to-end p95 | Cap output length + timeouts; cut serial tool-loop iterations |
+| Perceived speed | Stream — perceived latency ≈ TTFT once tokens flow |
+| Agent feels slow | Reduce loop iterations; N iterations = N × (TTFT + thinking + decode) |
+
+Set the SLO before optimizing (2026 defaults: TTFT <500ms p95, >50 TPS, p50 <2s, p95 <5s), and remember the queueing part is the provider's — your levers are structural: fewer tokens, earlier first token, shorter dependency chains. Tail control means caps, not tuning.
+
 ## References
 
 - [OpenAI: Latency optimization](https://developers.openai.com/api/docs/guides/latency) — verified 2026-10-20
