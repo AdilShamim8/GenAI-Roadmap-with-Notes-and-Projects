@@ -6,7 +6,7 @@
 
 Prompt injection is the #1 production security risk for GenAI systems. There is no complete defense; the goal is layered mitigation. You can't mitigate what you can't name, so this file is a taxonomy of attack patterns. The expert framing: every entry below is an attack on the same structural weakness — *the model cannot architecturally distinguish instructions from data* — differentiated by **who controls the channel** (the attacker's position) and **what the injection tries to make happen** (the payload's goal). Classifying by position × goal is what turns "prompt injection" from one scary blob into a set of analyzable attack paths, each with its own highest-leverage mitigation.
 
-## The taxonomy
+## Core concepts: the taxonomy
 
 ### The position axis: where the attacker sits
 
