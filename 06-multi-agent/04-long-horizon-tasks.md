@@ -72,6 +72,11 @@ def route_after_critic(state: State) -> str:  # router ONLY - never a node
         return END
     return "worker"
 
+```
+
+Wiring it together with a durable checkpointer — each step survives a crash, and any thread resumes:
+
+```python
 graph = StateGraph(State)
 graph.add_node("planner", planner)
 graph.add_node("worker", worker)
