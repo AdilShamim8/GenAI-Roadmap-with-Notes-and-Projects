@@ -62,13 +62,13 @@
 
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
-| promptfoo v0.124.1 (Oct 8, 2026); npm-distributed, includes red-teaming module | https://github.com/promptfoo/promptfoo/releases | 2026-10-20 |
-| DeepEval | https://github.com/confident-ai/deepeval | 2026-10-20 |
-| Ragas (vibrantlabsai org) | https://github.com/vibrantlabsai/ragas | 2026-10-20 |
-| LangSmith | https://docs.smith.langchain.com/ | 2026-10-20 |
-| Arize Phoenix | https://github.com/Arize-ai/phoenix | 2026-10-20 |
-| Langfuse (open-source LLM observability) | https://langfuse.com/ | 2026-10-20 |
-| OpenLLMetry / OpenTelemetry for LLMs | https://github.com/traceloop/openllmetry | 2026-10-20 |
+| promptfoo v0.124.1 (Oct 8, 2026); npm-distributed, includes red-teaming module | https://github.com/promptfoo/promptfoo/releases | 2026-12-07 |
+| DeepEval | https://github.com/confident-ai/deepeval | 2026-12-07 |
+| Ragas (vibrantlabsai org) | https://github.com/vibrantlabsai/ragas | 2026-12-07 |
+| LangSmith | https://docs.smith.langchain.com/ | 2026-12-07 |
+| Arize Phoenix | https://github.com/Arize-ai/phoenix | 2026-12-07 |
+| Langfuse (open-source LLM observability) | https://langfuse.com/ | 2026-12-07 |
+| OpenLLMetry / OpenTelemetry for LLMs | https://github.com/traceloop/openllmetry | 2026-12-07 |
 
 ## Safety & governance
 
