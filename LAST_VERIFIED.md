@@ -74,10 +74,10 @@
 
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
-| Garak (NVIDIA org) LLM vulnerability scanner | https://github.com/NVIDIA/garak | 2026-10-20 |
-| PyRIT (Microsoft red-teaming) | https://github.com/Azure/PyRIT | 2026-10-20 |
-| OWASP Top 10 for LLM Applications, 2025 edition (latest as of Oct 2026) | https://genai.owasp.org/ | 2026-10-20 |
-| EU AI Act timeline: in force 2024-08-01; prohibitions 2025-02-02; GPAI obligations 2025-08-02; high-risk obligations phase in from 2026-08-02 | https://artificialintelligenceact.eu/implementation-timeline/ | 2026-10-20 |
+| Garak (NVIDIA org) LLM vulnerability scanner | https://github.com/NVIDIA/garak | 2026-12-07 |
+| PyRIT (Microsoft red-teaming) | https://github.com/Azure/PyRIT | 2026-12-07 |
+| OWASP Top 10 for LLM Applications, 2025 edition (latest as of Oct 2026) | https://genai.owasp.org/ | 2026-12-07 |
+| EU AI Act timeline: in force 2024-08-01; prohibitions 2025-02-02; GPAI obligations 2025-08-02; high-risk obligations phase in from 2026-08-02 | https://artificialintelligenceact.eu/implementation-timeline/ | 2026-12-07 |
 
 ## Salary & job market
 
