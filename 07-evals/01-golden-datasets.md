@@ -115,6 +115,16 @@ This file uses YAML for readability; the repo's projects standardize on **JSONL*
 - ❌ **Growing the set with synthetic padding.** Grow from traffic and incidents.
 - ❌ **Ignoring per-case flakiness.** Flipping cases are noise, not signal; fix or drop them.
 
+## Decision framework
+
+| What you're grading | Flavor | Cost/noise |
+|---------------------|--------|------------|
+| Extraction, classification, routing | Exact match | Cheapest, unambiguous |
+| Format contracts, structured outputs | Regex / JSON schema | Cheap, exact on shape |
+| Free-form generation | Rubric + LLM-as-judge | Pay judge cost and absorb judge noise — only where unavoidable |
+
+Push each case to the cheapest flavor that still captures correctness (mixed granularity within one dataset), and spend your effort on composition over size: production traffic sampled by category and difficulty, hard cases kept *stable* (regression protection) while a small drift slice rotates with real queries. Fifty well-composed rows beat five hundred scraped ones; a golden dataset is the specification of correct, and a spec that doesn't represent reality passes tests while the system fails users.
+
 ## References
 
 - [Hamel Husain: Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) — verified 2026-10-20
