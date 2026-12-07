@@ -6,7 +6,7 @@
 
 Manual red-teaming finds maybe 10% of vulnerabilities. Automated scanners like Garak and PyRIT cover the known space of LLM vulnerabilities systematically. If you're shipping a production agent, you need both. The expert framing: these are *fuzzers for language interfaces*. Classical fuzzing throws malformed inputs at parsers looking for crashes; LLM red-teaming throws adversarial prompts at models looking for *policy violations* — the same shift as the failure model itself: the "crash" is semantic (a harmful output, a leaked prompt), not mechanical. And like classical fuzzing, the discipline that makes it valuable is running it continuously and *measuring what it finds*, not the one-off scan.
 
-## Garak
+## Core concepts: Garak
 
 Garak is an LLM vulnerability scanner. Run it like a fuzzer against your model or endpoint; it tries thousands of known attack patterns.
 
