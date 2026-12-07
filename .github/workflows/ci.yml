@@ -21,6 +21,8 @@ jobs:
           python-version: "3.11"
       - name: Run offline integrity tester
         run: python scripts/deep_test.py
+      - name: Run topic template check
+        run: python scripts/check_template.py
 
   markdownlint:
     name: markdownlint
