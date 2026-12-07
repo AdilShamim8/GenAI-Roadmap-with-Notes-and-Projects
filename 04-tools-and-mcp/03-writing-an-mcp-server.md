@@ -68,7 +68,11 @@ POOL = psycopg.ConnectionPool(
 )
 
 MAX_ROWS = 100
+```
 
+The tool itself enforces the contract in the handler body — DB-level guardrails, row caps, pagination affordance, and errors as results so the model can self-correct:
+
+```python
 @mcp.tool()
 def query_sales(sql: str, offset: int = 0) -> str:
     """Run a read-only SQL query against the sales database. SELECT only.
