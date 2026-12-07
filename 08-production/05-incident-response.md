@@ -106,6 +106,16 @@ def quarantine_all_runs():
 - ❌ **Eval-less emergency prompt edits.** The P1-multiplier.
 - ❌ **Untested IR.** Game-day it; runbooks that have never been run don't run.
 
+## Decision framework
+
+| Severity | Action | Why |
+|----------|--------|-----|
+| P0 — active harm (injection, exfiltration, harmful outputs at scale) | Kill switch now; quarantine in-flight async work by revoking credentials, not by asking the agent to stop | Long-horizon agents keep running after you flip the switch |
+| P1 — degraded (drift, quality regression) | Throttle to safe mode (cheap deterministic path), eval before restore | Fix may be a prompt change with no rollback path |
+| P2 — quality (bad but bounded) | Track, batch into weekly fixes | Don't burn the kill switch's trust on P2s |
+
+After containment: pull the full trace tree, root-cause, fix, then **run evals before rollout** — an untested prompt "fix" is how one incident becomes two. Postmortem within 48h including a recall plan for delivered content: wrong answers already shown to users don't un-show; recall (correction notices, email follow-ups, re-delivery) is a first-class IR verb, not an afterthought.
+
 ## References
 
 - [Google SRE: Incident Response](https://sre.google/sre-book/incident-response/) — verified 2026-10-20
