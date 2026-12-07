@@ -6,7 +6,7 @@
 
 The default answer to "should I fine-tune?" is no. Most teams that fine-tune shouldn't have. Fine-tuning is expensive, slows iteration, and rarely beats well-engineered prompting + RAG + structured outputs. This file exists to talk you out of it. The expert framing: fine-tuning changes *model weights* to solve problems that are usually *system* problems (what knowledge is available, what format is required, what behavior is preferred). Weights are the most expensive, slowest-iterating, hardest-to-audit component in your stack — they should be the last lever, not the first.
 
-## The decision matrix
+## Core concepts: the decision matrix
 
 | Symptom | Don't fine-tune. Instead... |
 |---------|----------------------------|
@@ -52,6 +52,30 @@ Frontier models (GPT-6 family, Claude 5.5, Gemini 3.x) are so strong that 95% of
 If you've done all four and the model still fails your evals, then consider fine-tuning.
 
 The reason frontier strength keeps raising the bar: fine-tuning a *smaller* model to match a *frontier* model's behavior is a moving target — you're distilling yesterday's frontier into a model that today's frontier beats anyway. Distillation-based fine-tuning makes sense when the task is *narrow and stable* (classify support tickets, extract entities in your schema) — the narrowness means the small model can win, and the stability means your investment doesn't depreciate with each frontier release. A fine-tune chasing a broad, moving capability is depreciation on wheels.
+
+## Code: the pre-fine-tune gate as an eval check
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class FineTuneGate:
+    """Fine-tune only when a cheaper layer can't carry the fix."""
+    tacit_knowledge: bool      # style/judgment, not retrievable docs
+    context_overflow: bool     # 8K of few-shots on every call
+    latency_envelope: bool     # <50ms forces a small model
+
+def decide(g: FineTuneGate, eval_passes: bool) -> str:
+    if eval_passes:                       # prompting+RAG+schema already pass
+        return "no: system is fine"
+    if not any((g.tacit_knowledge, g.context_overflow, g.latency_envelope)):
+        return "no: it's a system problem — fix the cheapest layer first"
+    if g.context_overflow and not g.tacit_knowledge:
+        return "maybe: try contextual compression + caching before weights"
+    return "yes: name the condition, then LoRA the narrow, stable task"
+```
+
+The gate encodes the diagnostic: if you can't name which condition you're in, you're about to spend GPU-weeks moving a system problem into weights.
 
 ## Production concerns
 
