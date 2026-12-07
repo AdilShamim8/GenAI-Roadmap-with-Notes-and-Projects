@@ -1,6 +1,6 @@
 # Failure-Mode Taxonomy
 
-> **Level:** ADV · **Last verified:** 2026-10-20
+> **Level:** ADV · **Last verified:** 2026-10-20 · **Sources:** [OWASP LLM Top 10](https://genai.owasp.org/), [MCP security considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/security-best-practices)
 
 ## Why this matters
 
