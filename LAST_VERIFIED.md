@@ -21,7 +21,7 @@
 | Google Gemini 3.8 Flash ($0.75/$3.75), 3.5 Flash-Lite ($0.30/$2.50), 3.1 Pro Preview ($2/$12; $4/$18 beyond 200K) | https://ai.google.dev/gemini-api/docs/pricing | 2026-10-20 |
 | Google limited new-project access to Gemini 2.5 (Sept 18, 2026); directs new projects to 3.5 Flash-Lite / 3.8 Flash | https://ai.google.dev/gemini-api/docs/changelog | 2026-10-20 |
 | DeepSeek V4 line (2026): V4-Pro (1.6T, `deepseek-v4-pro`) and V4.1-Flash (`deepseek-flash`); `deepseek-chat`/`deepseek-reasoner` retired 2026-07-24; R2 unreleased as of Oct 2026 | https://api-docs.deepseek.com/updates | 2026-10-20 |
-| Meta Llama 4 family (Scout, Maverick; Behemoth preview-only) | https://ai.meta.com/blog/llama-4-multimodal-intelligence/ | 2026-10-20 |
+| Meta Llama 4 family (Scout, Maverick; Behemoth preview-only) | https://llama.meta.com/llama4/ | 2026-12-07 |
 | Open-weight ecosystem (per vLLM model roster, Oct 2026): Qwen 3.5–3.8, GLM-5.x, Kimi K3/K2.x, MiniMax M3, Mistral Small 4 / Large 3 / Medium 3.5, Gemma 4, Nemotron 3 | https://vllm.ai/ | 2026-10-20 |
 
 ## Realtime & voice
