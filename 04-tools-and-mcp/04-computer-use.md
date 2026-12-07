@@ -100,6 +100,22 @@ resp = client.beta.messages.create(
 - ❌ **No screenshot logging.** When it fails, you can't debug without the screenshot sequence.
 - ❌ **Pixel-level automation when the DOM is accessible.** Climb *down* the reliability ladder only when forced.
 
+## Decision framework
+
+Climb the capability ladder from the top; spend pixels only when there is no alternative:
+
+1. **API exists** → use it. Non-negotiable.
+2. **DOM accessible** → DOM-level agents (Browser-Use, Stagehand, Playwright MCP for scripted flows) — machine-readable state survives redesigns.
+3. **Only pixels** → native computer use — accept the interpretation tax on every step.
+
+| Situation | Choice |
+|-----------|--------|
+| Deterministic, repeated flow | Playwright/Selenium script (or Playwright MCP) — no LLM in the loop |
+| Adaptive web flow, selectors drift | DOM-level agent |
+| Desktop app / canvas UI / RDP | Pixel-level computer use + the mitigation kit: fixed viewport, wait-for-idle, post-action screenshot diff |
+
+Budget honestly: computer use is slow, brittle, and risky per step — the mitigation kit (constrained viewport, explicit wait states, post-action verification, retry-on-miss) exists because every step is an interpretation that can be wrong. Use sparingly is the whole framework.
+
 ## References
 
 - [Anthropic computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) — verified 2026-10-20
