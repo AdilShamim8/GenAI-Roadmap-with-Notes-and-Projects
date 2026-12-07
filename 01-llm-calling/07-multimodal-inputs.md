@@ -87,6 +87,20 @@ resp = client.messages.create(
 - ❌ **Using OCR-then-LLM when the model supports PDFs natively.** You lose layout context.
 - ❌ **Ignoring image token cost in your billing dashboard.** Vision can dominate cost silently.
 
+## Decision framework
+
+| Input situation | Choice |
+|----------------|--------|
+| Public-hosted images | URL reference — provider fetches, smallest payload |
+| Private/repeated images | Upload or base64 — no fetch dependency, cacheable |
+| Existence/classification question ("is there a table?") | `detail: low` — fixed ~85 tokens |
+| Reading dense text, chart axes, receipts | `detail: high` — patch-based; budget ~1,100–1,600 tokens for a 4K screenshot |
+| Pre-resizing Anthropic images | Long edge ≤ 1568px — payload shrinks, billed tokens don't |
+| Transcription-scale audio | Dedicated ASR first — cheaper and debuggable; native audio only when paralinguistics matter |
+| PDFs ≤ 100 pages | Native PDF support on OpenAI/Anthropic; DIY PyMuPDF only when you need per-page control |
+
+The two default mistakes: everything at `high` (token bill) and small-text questions at `low` (the downscaled thumbnail genuinely doesn't contain the text). When accuracy matters, ask the model to *quote* what it read — a verbatim quote is checkable.
+
 ## References
 
 - [OpenAI vision](https://platform.openai.com/docs/guides/vision) — verified 2026-10-20
