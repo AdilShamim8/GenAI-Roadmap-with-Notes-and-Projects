@@ -107,6 +107,17 @@ Note the design: typed failure (`found: false`), fixed tool set (2), bounded ite
 - ❌ **Free-text failure responses.** Typed failure modes make parents robust; vibes don't.
 - ❌ **Frontier models everywhere "for safety."** Tier per error cost; measure the cheap tier before assuming it fails.
 
+## Decision framework
+
+| Question | Answer |
+|----------|--------|
+| Does this job need a sub-agent? | Only if it produces context noise the parent shouldn't carry; otherwise a tool call suffices |
+| Is the boundary right? | One-sentence description with no "and"; capability-defined, not artifact-defined ("synthesizes findings" not "the report agent") |
+| How many tools? | Own only its job's tools — kitchen-sink grants follow from artifact-defined agents |
+| Failure semantics? | Define both: loud (exception, retryable) and soft (plausible garbage, needs a critic) |
+
+Treat sub-agents as services: single responsibility, explicit contracts, owned resources, failure semantics. The differences from microservices are the design constraints: they run inside the parent's latency budget and fail softly as often as loudly — so a sub-agent without a soft-failure detector (critic, output contract) is a service without a health check.
+
 ## References
 
 - [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) — verified 2026-10-20
