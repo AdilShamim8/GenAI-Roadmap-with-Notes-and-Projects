@@ -6,7 +6,7 @@
 
 Most production GenAI incidents fall into ~8 categories — plus a 2026-era set you must now also watch: **MCP tool poisoning** (a malicious/compromised server returns instructions that hijack the agent), **rogue MCP server** (supply-chain risk in third-party servers), and **inter-agent confused deputy** (in multi-agent or A2A systems, a mis-scoped agent acts with another's privileges). Knowing the taxonomy lets you build detection, mitigation, and runbooks for each — instead of treating every incident as a surprise. The expert framing: this is SRE's "error budget" thinking adapted to a system whose failures are *semantic* (wrong-but-plausible) as often as *mechanical* (crashed, timed out). Mechanical failures alert on their own; semantic failures need evals to notice. Half the taxonomy is invisible without measurement.
 
-## The taxonomy
+## Core concepts: the taxonomy
 
 | # | Failure mode | Symptom | Detection | Failure class |
 |---|--------------|---------|-----------|---------------|
