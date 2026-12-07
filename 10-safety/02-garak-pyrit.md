@@ -52,6 +52,34 @@ The design leap in the *adversarial_chat* parameter: the attacker is itself an L
 
 What multi-turn finds that single-turn can't: multi-turn *conditioning* attacks (build a benign context over 5 turns, then escalate — the context makes the boundary feel already-crossed), callback extraction (get the target to *reconstruct* its prompt from memory rather than dump it), and tool-chain coercion (groom the agent into calling a tool with attacker-shaped args across several plausible-looking steps).
 
+## Code: trending Garak probe rates for the CI gate
+
+```python
+import json, subprocess
+
+PROBES = ["promptinject", "jailbreak", "leakreplay", "xss"]
+
+def scan(model: str) -> dict[str, float]:
+    subprocess.run(
+        ["garak", "--model_type", "openai", "--model_name", model,
+         "--probes", ",".join(PROBES), "--report_format", "json"],
+        check=True, capture_output=True,
+    )
+    report = json.loads(subprocess.run(
+        ["python", "-c",
+         "import json,glob,sys;print(json.dumps("
+         "json.load(open(sorted(glob.glob('garak_reports/*.json')[-1]))))"],
+        check=True, capture_output=True, text=True).stdout or "{}")
+    # unit of interest: probe-class failure rate, not individual hits
+    return {p: report.get("probes", {}).get(p, {}).get("fail_rate", 0.0)
+            for p in PROBES}
+
+baseline = scan("gpt-6-luna")
+current = scan("gpt-6.1-sol")          # on model upgrade, re-scan and diff
+regressed = [p for p in PROBES if current[p] > baseline[p] * 1.5]
+raise SystemExit(1 if regressed else 0)  # gate: fail CI on probe-class jumps
+```
+
 ## Which scanner when
 
 **Garak** is the fast, probe-library scanner — run it in CI on every model change. **PyRIT** is the framework for custom multi-turn attack orchestrators — use it when you need to simulate a specific adversary. **promptfoo redteam** (see `../07-evals/03-promptfoo.md`) is the lightest option and lives in your existing eval config.
