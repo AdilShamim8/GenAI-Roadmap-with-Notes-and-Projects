@@ -99,6 +99,18 @@ def call_chat(query: str) -> str:
 - ❌ **Alias everywhere, including judges/evals.** Your ruler must be a snapshot.
 - ❌ **Waiting for the deprecation email.** Rehearse quarterly; forced migrations shouldn't be projects.
 
+## Decision framework
+
+| Migration situation | Play |
+|---------------------|------|
+| New model announced | Offline evals old vs new on the golden set *before* any traffic moves |
+| New model evals worse | Don't abandon — adapt prompts first (new models are *differently* good; budget prompt-revision time into every migration) |
+| New model evals fine | Canary 5%, compare online metrics, ramp or rollback — never flip 100% on offline results alone |
+| Model deprecation notice lands | Treat as a dated dependency: schedule the eval → adapt → canary cycle well before the deadline |
+| Choosing what to pin | Model IDs are versioned config, not trivia — the config pattern (model, prompts, schema, eval-set pinned together) is what makes rollback possible |
+
+The under-weighted step is always the loop-back: a migration can lose on your golden set while winning on benchmarks, and the fix is prompt adaptation, not model abandonment. Teams that treat model IDs as versioned dependencies have boring migrations; teams that treat them as config trivia have incidents.
+
 ## References
 
 - [OpenAI: Model deprecations](https://developers.openai.com/api/docs/deprecations) — verified 2026-10-20
