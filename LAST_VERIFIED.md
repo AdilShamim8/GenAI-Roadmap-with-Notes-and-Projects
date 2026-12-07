@@ -28,9 +28,9 @@
 
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
-| gpt-realtime-2.1: $32/1M audio input ($0.40 cached), $64/1M audio output; text $4/$24; gpt-realtime-2.1-mini: $10/$0.30/$20 | https://developers.openai.com/api/docs/pricing | 2026-10-20 |
-| Realtime API supports WebSocket, WebRTC, and SIP/telephony transports | https://developers.openai.com/api/docs/realtime | 2026-10-20 |
-| Gemini Live API models and native-audio tradeoffs (AI Studio vs Vertex endpoints) | https://ai.google.dev/gemini-api/docs/live | 2026-10-20 |
+| gpt-realtime-2.1: $32/1M audio input ($0.40 cached), $64/1M audio output; text $4/$24; gpt-realtime-2.1-mini: $10/$0.30/$20 | https://developers.openai.com/api/docs/pricing | 2026-12-07 |
+| Realtime API supports WebSocket, WebRTC, and SIP/telephony transports | https://developers.openai.com/api/docs/realtime | 2026-12-07 |
+| Gemini Live API models and native-audio tradeoffs (AI Studio vs Vertex endpoints) | https://ai.google.dev/gemini-api/docs/live | 2026-12-07 |
 
 ## Framework & SDK versions
 
