@@ -92,6 +92,18 @@ The gate encodes the diagnostic: if you can't name which condition you're in, yo
 - ❌ **Fine-tuning to fix a prompt problem.** If you can't name your condition (tacit knowledge / context overflow / latency envelope), it's a system problem.
 - ❌ **Fine-tuning toward a moving capability.** Narrow-and-stable tasks only.
 
+## Decision framework
+
+Walk the ladder before touching weights — each rung is cheaper and faster-iterating than the one below it:
+
+1. **Prompting** — instructions + output contracts fix format and behavior complaints.
+2. **RAG** — fixes "model doesn't know X"; knowledge in context is updatable and citable.
+3. **Structured outputs** — fixes format reliability deterministically.
+4. **Few-shot examples** — fixes style and task framing.
+5. **Only then fine-tune** — and only for the three nameable conditions: tacit knowledge (style/judgment no document carries), context overflow (8K of few-shots every call), or latency envelope (<50ms forces a small model).
+
+Two checks before the GPU run: evals that detect the *specific* improvement (general quality metrics won't catch a formatting regression), and a narrow-and-stable task definition — a fine-tune chasing a broad, moving capability is depreciation on wheels (`02-lora-qlora-dpo-orpo.md` for technique, `05-breakeven-math.md` for the economics).
+
 ## References
 
 - [Chip Huyen: AI Engineering (book)](https://www.oreilly.com/library/view/ai-engineering/9781098166298/) — verified 2026-10-20
