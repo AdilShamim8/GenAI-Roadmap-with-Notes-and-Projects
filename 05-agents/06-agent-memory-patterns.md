@@ -69,6 +69,11 @@ def embed(text: str) -> np.ndarray:
     return np.array(client.embeddings.create(
         model="text-embedding-3-small", input=text).data[0].embedding, dtype="float32")
 
+```
+
+The write path extracts durable facts (with dedupe against what's already stored); recall is a top-k vector lookup:
+
+```python
 def write_from_turn(user_input: str, assistant_reply: str, existing: list[str]):
     '''Extraction with dedupe — not raw transcript storage.'''
     resp = client.chat.completions.create(
