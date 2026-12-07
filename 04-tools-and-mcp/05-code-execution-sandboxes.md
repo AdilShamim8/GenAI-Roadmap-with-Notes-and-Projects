@@ -97,6 +97,18 @@ resp = client.responses.create(
 - ❌ **Treating sandbox outputs as trusted.** They're model-generated artifacts — scan, sanitize, store separately.
 - ❌ **Ignoring session close.** Unclosed sandboxes are your cloud bill's silent line item.
 
+## Decision framework
+
+| Need | Choice |
+|------|--------|
+| Quick analysis, charts, zero ops | Provider-managed interpreter (OpenAI/Anthropic) — inherit their boundaries, ask compliance about data transit |
+| Production agents, fast cold-start (1–5s) | E2B microVM |
+| Python functions at scale, pay-per-invocation | Modal containers |
+| Full control, compliance-critical, infra team available | Self-hosted gVisor/Firecracker (50–500ms) |
+| Long-lived dev environments | Daytona devcontainers |
+
+Whichever you pick, verify — never assume — the four dimensions: isolation primitive (microVM > container > process; can guest code see host metadata endpoints?), true per-session ephemerality (warm-start optimizations quietly break it), enforced resource limits, and complete audit logs. A sandbox is a capability boundary expressed as infrastructure, and the boundary is only as good as its weakest dimension: isolation without egress control is exfiltration-as-a-service.
+
 ## References
 
 - [E2B](https://e2b.dev/) — verified 2026-10-20
