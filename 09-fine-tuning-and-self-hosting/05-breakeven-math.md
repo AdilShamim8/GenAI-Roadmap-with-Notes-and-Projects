@@ -89,6 +89,19 @@ def breakeven(monthly_tokens_in: int, monthly_tokens_out: int,
 - ❌ **Comparing against frontier-API prices.** You'd self-host open-weight models; compare against open-weight serving.
 - ❌ **Skipping the managed middle tier.** Most of the savings, none of the on-call.
 
+## Decision framework
+
+Run the math with the three hidden terms, then decide:
+
+| Situation | Verdict |
+|-----------|---------|
+| Bursty traffic, utilization < ~30% | API — bursty API-shaped traffic on dedicated GPUs is the #1 self-hosting money pit |
+| Steady high-volume traffic, open-weight model passes your golden set | Do the full math — this is where self-hosting actually flips |
+| Frontier reasoning quality required, no open-weight match | API — self-hosting isn't cheaper, it's non-functional; the comparison applies only to carryable traffic |
+| One cluster clears breakeven | Recheck at two clusters — ops is a step function (~0.25 FTE → 1+ FTE), and the cleared breakeven can invert |
+
+The formula to run: `gpu_hourly × 730 / utilization + ops_overhead` vs API spend at current token volumes. The answer is almost always "not yet" — but only the math tells you when "yet" arrives, and utilization, not price, is the term that decides most real cases.
+
 ## References
 
 - [vLLM](https://docs.vllm.ai/) — verified 2026-10-20
