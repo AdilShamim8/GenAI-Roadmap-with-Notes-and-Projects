@@ -95,6 +95,19 @@ The FULL OUTER JOIN is the SQL embodiment of the union-recall property: a chunk 
 - ❌ **Tuning fusion weights without a held-out set.** You'll fit noise.
 - ❌ **Skipping the re-ranker because hybrid "already works."** Fusion fixes recall; precision still needs the cross-encoder (`04-reranking.md`).
 
+## Decision framework
+
+| Situation | Retrieval stack |
+|-----------|-----------------|
+| Corpus has identifiers, error codes, SKUs, version strings | Hybrid (dense + BM25) — non-negotiable |
+| Pure semantic/paraphrase queries, homogeneous prose | Dense-only is fine; add BM25 when first exact-match miss appears |
+| Need synonym expansion without a separate pipeline | BGE-M3 (dense+sparse in one embed) or SPLADE |
+| Fusing two retrievers | RRF (k=60) — never raw score fusion |
+| Heavy length skew across chunks | BM25 with b≈0.4–0.6, not default 0.75 |
+| Queries fail on language/entity mismatch, not ranking | Fix query understanding (decomposition, agentic RAG) — hybrid won't help |
+
+Order of operations when recall is bad: (1) check which retriever's error set the misses belong to — exact-string misses mean sparse is missing, paraphrase misses mean dense; (2) add the missing retriever and fuse with RRF; (3) only then consider a re-ranker (`04-reranking.md`). Hybrid fixes retrieval failures, not query failures — a two-part question still needs decomposition before search.
+
 ## References
 
 - [Reciprocal Rank Fusion paper](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf) — verified 2026-10-20
