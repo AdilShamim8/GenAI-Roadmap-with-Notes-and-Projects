@@ -97,6 +97,19 @@ The composition workflow, end to end: Ragas on a corpus change (new chunking str
 - ❌ **Maximizing faithfulness.** Verbatim-copy answers are perfectly faithful and perfectly useless; target thresholds, don't optimize to 1.0.
 - ❌ **Forgetting ground-truth requirements.** Recall metrics need reference answers; collect them or skip those metrics honestly.
 
+## Decision framework
+
+Read the triad as a *pattern*, never a single score — the diagnosis is in the combination:
+
+| Pattern | Diagnosis | Fix |
+|---------|-----------|-----|
+| Low context recall + high faithfulness | Model stayed honest, couldn't answer | Retrieval: chunking, hybrid search, more candidates |
+| High context recall + low faithfulness | Right docs, ignored/misused | Generation: prompt, model tier, context placement |
+| Low context precision | Noise in top-K | Re-ranking, better embedder |
+| High everything, bad user feedback | Metrics measure the wrong thing | Recalibrate against user signals, not library defaults |
+
+Use DeepEval when you want pytest-native test cases per metric; use Ragas when you want the metric suite over an existing dataset in one pass. Either way, keep the golden rows tagged with which stage each failure belongs to — the triad is a decomposition diagnosis, and the fix differs by stage even when the headline score is identical.
+
 ## References
 
 - [Ragas](https://github.com/explodinggradients/ragas) — verified 2026-10-20
