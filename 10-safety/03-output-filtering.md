@@ -128,6 +128,19 @@ Why Presidio wins, concretely: regex redaction has asymmetric errors that hurt �
 - ❌ **Streaming with no strategy.** Sentence buffering or first-chunk gating; "filter later" is forensics, not defense.
 - ❌ **One rule set for both audiences.** User-facing text and tool args have different threat surfaces.
 
+## Decision framework
+
+Decide per layer — where it sits, and the designed failure action:
+
+| Layer | Failure action | Why |
+|-------|----------------|-----|
+| PII redaction | Redact (repair the output) | Masking keeps the answer usable |
+| Content moderation | Block + designed safe fallback | The "I can't help with that" message is itself a UX decision |
+| Domain rules on tool args | Reject the *call*, not the sentence | The SQL keyword in args should stop the tool, not the prose |
+| Anything in front of a human | Pass-through-with-flag only when a reviewer is in the loop | Otherwise block or degrade |
+
+A filter without a designed failure action just moves the incident downstream. "Block everything" on all three layers produces brittle systems product then fights — redaction repairs, moderation replaces, domain rules intercept. Place each filter at the enforcement point it protects: before the human (moderation), before the tool (domain rules on args), after extraction (PII).
+
 ## References
 
 - [OpenAI Moderation API](https://platform.openai.com/docs/guides/moderation) — verified 2026-10-20
