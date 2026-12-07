@@ -82,6 +82,17 @@ def extract_pdf(path: str):
 - ❌ **Caption-only retrieval for screenshot corpora.** Captions can't anticipate every query; add OCR + image routes.
 - ❌ **Discarding the original image after captioning.** You lose direct multimodal generation and coordinate-based citation.
 
+## Decision framework
+
+| Corpus reality | Architecture |
+|----------------|---------------|
+| Images decorative or simple | Captions only (cheapest; accept recall loss on unmentioned details) |
+| Screenshot/diagram-heavy (charts, slides, error messages) | Unified multimodal embedding + OCR text + captions, all pointing at one parent asset |
+| Text dominates, images occasional | Keep the text embedder for text; add the multimodal model for images only |
+| PDFs are the corpus | Layout-aware extraction (`pymupdf`/`unstructured`), tables parsed as structure + stored rows, images filtered (drop logos/signatures), page coordinates for citation overlays |
+
+Two rules that decide most cases: if the answer can live in a modality the query doesn't name, you need a shared space or a text bridge — text-only pipelines are silently missing recall. And if screenshots carry in-image text (stack traces, error codes), OCR is non-optional: embeddings know there's text-ish stuff, not what it says. Pass the original image to multimodal generation at answer time — captions lost the pixels.
+
 ## References
 
 - [Cohere Embed 5 (embed-v5.0)](https://docs.cohere.com/v2/reference/embed) — verified 2026-10-20
