@@ -111,6 +111,18 @@ def pairwise(query: str, answer_a: str, answer_b: str) -> str:
 - ❌ **Judges doing code's job.** Counting/arithmetic checks are deterministic; judges miscount confidently.
 - ❌ **Unmeasured inter-run agreement.** A rubric that disagrees with itself can't grade anything.
 
+## Decision framework
+
+| Question | Rule |
+|----------|------|
+| Which judge model? | Stronger than the judged model, or same model with a different prompt; avoid same-vendor judge/judged (clique bias) |
+| Frontier or mid-tier judge at scale? | Calibrate mid-tier against 50–100 human labels first (Cohen's κ > 0.7), then run mid-tier with periodic frontier/human audits — uncalibrated mid-tier judges are cheap and wrong |
+| Is my rubric good? | Inter-run agreement ≥ 90% over 3 runs; one criterion per dimension; anchored scale points ("3 = misses one required element") |
+| Pairwise comparisons? | Swap A/B order and average — position bias flips verdicts on a material fraction of pairs |
+| Can I trust a single score? | No — decompose into per-dimension scores (grounded / complete / concise); aggregate scores hide which dimension moved |
+
+A judge is a measurement instrument: every technique (anchors, swap-order, calibration against κ) is instrument calibration, and uncalibrated instruments produce confident wrong numbers. Budget judge cost per run before the dataset grows: dataset size × metrics × per-call price compounds quietly.
+
 ## References
 
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) — verified 2026-10-20
