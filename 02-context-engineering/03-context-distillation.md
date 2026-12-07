@@ -96,18 +96,16 @@ def maybe_summarize(history: list[dict], threshold: int = 20) -> list[dict]:
 The format step turns the structured summary into a compact context block — structured output, not prose, so a missing decision shows up as an empty list:
 
 ```python
-def format_summary(resp) -> list[dict]:
+def format_summary(resp) -> str:
     import json
     s = json.loads(resp.choices[0].message.content)
-    summary_block = (
+    return (
         f"[Previous conversation — decisions]\n"
         + "\n".join(f"- {d}" for d in s["decisions"])
         + f"\n[Open questions]\n" + "\n".join(f"- {q}" for q in s["open_questions"])
         + f"\n[Artifacts]\n" + "\n".join(f"- {a}" for a in s["artifacts"])
         + f"\n[Narrative]\n{s['narrative']}"
     )
-
-    return [system, {"role": "user", "content": summary_block}, *recent]
 ```
 
 Back in `maybe_summarize`: `history = [system, {"role": "user", "content": format_summary(resp)}, *recent]`.
