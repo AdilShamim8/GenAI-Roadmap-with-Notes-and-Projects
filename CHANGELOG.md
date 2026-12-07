@@ -3,6 +3,36 @@
 All notable changes to this repository are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [v1.2] — 2026-12-07
+
+Monthly re-verification pass, deep-testing hardening, and the interview-prep expansion.
+
+### Fixed — issue #2 (monthly re-verification)
+
+- All 47 claim URLs in LAST_VERIFIED.md re-checked live; two dead sources replaced: Meta Llama 4 claim re-sourced to llama.meta.com/llama4 (ai.meta.com blog URL now 400s), dead kore1.com salary source replaced with Zelcast visa-wage data (fetched and verified). All dates bumped to 2026-12-07, README badge updated, issue closed with a summary.
+
+### Added — tooling and CI gates
+
+- scripts/check_claims.py: one-command URL audit for the monthly pass (47 URLs, 0 dead).
+- scripts/deep_test.py: offline integrity tester (links, anchors, JSONL, TOML, mermaid, Python compile) — wired into CI.
+- scripts/check_template.py: topic-template conformance checker — wired into CI.
+
+### Added — template conformance (39 files)
+
+- Decision framework sections added to every topic file missing one; 3 Level headers completed; 7 sections renamed to the Core concepts pattern; 5 missing Code sections added; 5 overlong code fences split (all split code compile-verified).
+
+### Added — interview prep (docs/interview-prep/)
+
+- 13-project-spotlights/: how to present each of the 15 portfolio projects (pitch, architecture, hardest follow-ups, numbers, failure stories).
+- 14-coding-round/: 15 exercises with self-testing solutions — every solution executed before push; 5 bugs in the solutions themselves caught and fixed by that verification.
+- 15-ml-fundamentals/: 6 whiteboard deep-dives (transformer internals, KV cache, sampling, LoRA math, quantization, RLHF/DPO/GRPO).
+- 16-behavioral/: 7 files — STAR bank, project defense, hiring-manager view, senior signals, conflict/failure stories, influence.
+- 17-company-archetypes/: frontier labs vs Big Tech vs startups — what each loop optimizes for.
+
+### Added — evals
+
+- 07-evals/07-real-datasets.md: verified real-world dataset catalog (BEIR, SciFact, HotpotQA, MS MARCO, TruthfulQA, HumanEval, simple-evals, Chatbot Arena — all URLs answered 200 on 2026-12-07), recorded in LAST_VERIFIED.md.
+
 ## [Unreleased]
 
 ### Changed — folder structure
