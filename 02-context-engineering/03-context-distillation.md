@@ -58,6 +58,24 @@ Platform tools have a real advantage over hand-rolled ones: they can edit *insid
 from openai import OpenAI
 client = OpenAI()
 
+SUMMARY_SCHEMA = {  # structured output: a missing decision shows as []
+    "name": "session_summary",
+    "schema": {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "decisions": {"type": "array", "items": {"type": "string"}},
+            "open_questions": {"type": "array", "items": {"type": "string"}},
+            "artifacts": {"type": "array", "items": {"type": "string"}},
+            "narrative": {"type": "string"},
+        },
+        "required": ["decisions", "open_questions", "artifacts", "narrative"],
+    },
+}
+```
+
+Then the rolling trigger itself — summarize once the transcript crosses twice the window:
+
+```python
 def maybe_summarize(history: list[dict], threshold: int = 20) -> list[dict]:
     if len(history) < threshold * 2:
         return history
@@ -67,19 +85,8 @@ def maybe_summarize(history: list[dict], threshold: int = 20) -> list[dict]:
 
     resp = client.chat.completions.create(
         model="gpt-6-luna",  # cheap tier — summaries don't need a flagship
-        response_format={"type": "json_schema", "json_schema": {
-            "name": "session_summary",
-            "schema": {
-                "type": "object", "additionalProperties": False,
-                "properties": {
-                    "decisions": {"type": "array", "items": {"type": "string"}},
-                    "open_questions": {"type": "array", "items": {"type": "string"}},
-                    "artifacts": {"type": "array", "items": {"type": "string"}},
-                    "narrative": {"type": "string"},
-                },
-                "required": ["decisions", "open_questions", "artifacts", "narrative"],
-            },
-        }},
+        response_format={"type": "json_schema",
+                         "json_schema": SUMMARY_SCHEMA},
         messages=[
             {"role": "system", "content": (
                 "Summarize the conversation for a future session of the same agent. "
