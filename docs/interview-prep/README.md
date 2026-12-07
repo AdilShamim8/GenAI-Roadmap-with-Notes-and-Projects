@@ -41,3 +41,13 @@ What separates candidate levels, consistently, across 2026 AI-engineer loops:
 | Staff | All of that + what they'd do differently + where the industry is wrong |
 
 Every model answer in these files is written at the senior/staff level on purpose. If a piece of it isn't true of your experience, don't perform it — say "I'd expect X, but I haven't measured it" — calibrated honesty scores better than depth theater, and interviewers probe until they find the edge of your knowledge anyway.
+
+## Practice sections
+
+| Section | Covers |
+|---------|--------|
+| [13-project-spotlights/](./13-project-spotlights/README.md) | Presenting each portfolio project: pitch, follow-ups, failure stories, numbers |
+| [14-coding-round/](./14-coding-round/README.md) | 15 coding exercises with self-testing solutions |
+| [15-ml-fundamentals/](./15-ml-fundamentals/README.md) | The whiteboard math: transformers, KV cache, sampling, LoRA, quantization, post-training |
+| [16-behavioral/](./16-behavioral/README.md) | Story bank: STAR, project defense, conflict and failure stories, senior signals |
+| [17-company-archetypes/](./17-company-archetypes/README.md) | Frontier labs vs Big Tech vs startups — what each loop grades |
