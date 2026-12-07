@@ -114,6 +114,18 @@ Run with an MCP-aware client (Claude Desktop, Cursor, your own agent), or debug 
 - ❌ **Hardcoding credentials.** Use env vars.
 - ❌ **Module-level shared DB connections.** Pools or per-call connections; handlers can run concurrently.
 
+## Decision framework
+
+| Decision | Rule |
+|----------|------|
+| Tool vs resource vs neither | Model-controlled action with schema → tool; host-controlled read-only data → resource; internal detail → neither |
+| FastMCP vs low-level Server | FastMCP unless you need raw protocol control |
+| Tool granularity | Fewer, coarser tools — expose the verb the model would naturally say, not your internal decomposition; thin wrappers only when they ARE the safety boundary (model can't write SQL safely) |
+| Returning errors | Structured, retryable error text the model can act on — not stack traces |
+| Testing | `mcp dev server.py` (Inspector) + handler unit tests with `mcp` client fixtures |
+
+Remember your code is only the handler bodies — framing, negotiation, and dispatch belong to the SDK, so every reliability decision left (validation, error shape, timeouts, privileges) lives in those bodies. Design the schemas like a public API: tool count grows context cost and drops selection accuracy at the same time.
+
 ## References
 
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) — verified 2026-10-20
