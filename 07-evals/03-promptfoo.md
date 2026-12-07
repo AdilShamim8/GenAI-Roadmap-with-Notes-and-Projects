@@ -110,6 +110,18 @@ promptfoo also ships a **red-teaming module** (`npx promptfoo redteam`) that gen
 - ❌ **Absolute threshold only, no relative gate.** Regression diffing is what changes review behavior.
 - ❌ **Tolerating flaky assertions.** Red builds that mean nothing train the team to click through.
 
+## Decision framework
+
+| Need | Tool choice |
+|------|-------------|
+| "Which prompt, which model" selection work | promptfoo — the prompts × providers × tests matrix is exactly this workflow |
+| First evals this week, no infra | promptfoo YAML + CLI; graduate to CI when config stabilizes |
+| Deep metric library (RAG-specific) | DeepEval/Ragas for faithfulness/recall metrics; promptfoo for matrix comparisons |
+| Custom logic per case | `javascript` assertions before a bespoke harness |
+| CI gate | promptfoo `assert` exit codes + a red-line pass threshold in the pipeline |
+
+The killer feature is the comparison view, not the assertions: 3 prompts × 3 providers × 50 tests surfaces interactions (prompt A wins on GPT-6.1 Sol but loses on Sonnet 5.5) that single-config runners structurally can't show. Keep promptfoo for selection matrices; use metric-specific tools when you need RAG internals.
+
 ## References
 
 - [promptfoo docs](https://www.promptfoo.dev/docs/) — verified 2026-10-20
