@@ -106,6 +106,20 @@ def llm_rerank(query: str, docs: list[str], top_n: int = 5) -> list[int]:
 - ❌ **Raising K without measuring recall@K.** Past ~64 candidates you pay latency for nothing.
 - ❌ **Fixing a stage-1 recall problem with a better re-ranker.** It can't recover what retrieval never found.
 
+## Decision framework
+
+Diagnose before you buy: recall@50 sets the ceiling; precision@5 is the re-ranker's job — fix whichever is broken.
+
+| Situation | Choice |
+|-----------|--------|
+| Default production RAG | Bi-encoder retrieval + cross-encoder re-rank (Cohere Rerank v3.5 / BGE-reranker-v2-m3) |
+| Latency budget < 100ms p50 | Skip cross-encoder; use better retrieval + small N, or ColBERT-style late interaction |
+| Weird domain where re-rankers score poorly on bake-off | LLM-as-reranker, batched (~$0.001–0.005/call with Luna-class pricing) |
+| Huge corpus, index size no object | Late interaction (BGE-M3 colbert) — middle point of precision vs cost |
+| Chat-style QA | K=50 retrieved → N=5 re-ranked; K=100 → N=10 when missing evidence is expensive |
+
+Never re-rank more than ~100 candidates (cost doubles for the last 1% of recall), and never fix a recall problem with a re-ranker — if the gold chunk isn't in the top-50, better ranking of the wrong 50 recovers nothing. Upgrade order: retrieval → re-ranker → late interaction only if the bake-off says so.
+
 ## References
 
 - [Cohere rerank](https://docs.cohere.com/docs/reranking) — verified 2026-10-20
