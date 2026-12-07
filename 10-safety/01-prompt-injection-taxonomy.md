@@ -73,7 +73,7 @@ Unicode tricks to evade filters:
 
 Not a payload class — an *evasion* technique layered onto any of the above. The defense (NFKC normalization + zero-width stripping) is cheap and defeats the known variants; the reason it's a permanent arms race is that any bidirectional/formatting feature of Unicode is a new hiding place. Normalize early, filter after normalization.
 
-## Detection patterns
+## Code: detection patterns (regex guard)
 
 ```python
 import re, unicodedata
