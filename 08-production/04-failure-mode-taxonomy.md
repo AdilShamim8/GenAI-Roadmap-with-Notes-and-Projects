@@ -123,6 +123,17 @@ class AgentLoop:
 - ❌ **Untested detectors.** Inject failures in staging; verify alerts fire.
 - ❌ **No runbook per mode.** The table is the index; the runbooks are the value.
 
+## Decision framework
+
+First classify the incident: **mechanical** (#2,3,5,6,7 — crashes, loops, 429s, latency, cost) or **semantic** (#1,4,8–11 — hallucination, injection, drift, MCP poisoning, confused deputy). The split decides everything:
+
+| Class | Detection | Mitigation |
+|-------|-----------|------------|
+| Mechanical | Counters + thresholds — they announce themselves | Retries, caps, fallbacks, circuit breakers |
+| Semantic | Evals, injection scanners, tool-schema diffing, per-agent authz audits — invisible to classic monitoring | Prompt/tool/config fixes, quarantine, recall |
+
+Design reviews against the whole table, not the left half: a stack that would pass a traditional SRE review catches exactly the mechanical half and is blind to the semantic half — where the worst incidents live, because a poisoned agent "works" flawlessly at every mechanical layer. Give every semantic mode a named owner and a runbook entry before it happens, not after.
+
 ## References
 
 - [OpenAI: Error codes](https://platform.openai.com/docs/guides/error-codes) — verified 2026-10-20
