@@ -86,6 +86,17 @@ Global queries answer across the whole corpus via community summaries; local que
 - ❌ **Skipping entity normalization.** One entity, three spellings = a fragmented, useless graph.
 - ❌ **Answering "what is X" (local) queries via global search.** Route local vs global deliberately.
 
+## Decision framework
+
+| Question shape | Route to |
+|----------------|----------|
+| "What/where did entity X..." (local) | Vector RAG with entity-aware chunks — graph traversal only if relationships are the answer |
+| "How is A connected to B?" (relational) | GraphRAG local (shortest-path traversal) |
+| "What are the main themes across the corpus?" (global) | GraphRAG global (community summaries) — vector RAG structurally can't |
+| Corpus < ~10K chunks, no global questions asked | Skip GraphRAG entirely — vector + hybrid covers it at a fraction of the cost |
+
+Gate the decision with the cost structure: entity extraction and community summarization are LLM passes over the *whole corpus* (hours and real money at index time, re-incurred when the corpus changes materially). Build it when the product question set is genuinely global/relational — "summarize themes," "map stakeholders," "trace connections" — and route at query time (`--method local|global` in the reference CLI) because misrouting produces vague non-answers in both directions. Index cost, routing table, and re-index triggers belong in the design doc before the first extraction run.
+
 ## References
 
 - [Microsoft GraphRAG](https://microsoft.github.io/graphrag/) — verified 2026-10-20
