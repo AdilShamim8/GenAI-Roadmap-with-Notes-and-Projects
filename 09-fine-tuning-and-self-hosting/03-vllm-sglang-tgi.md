@@ -92,6 +92,17 @@ SGLang's regex-constrained decoding is the fastest way to serve structured outpu
 - ❌ **Engine benchmarks on synthetic traffic.** Benchmark your prefix/length distribution.
 - ❌ **Client code coupled to engine specifics.** OpenAI-compatible API keeps engines swappable.
 
+## Decision framework
+
+| Situation | Engine |
+|-----------|--------|
+| General high-throughput serving, broadest ecosystem | vLLM |
+| Code completion / chatbots with heavy shared prefixes | SGLang — RadixAttention's intelligent prefix eviction wins |
+| NVIDIA-only, maximum throughput, ops capacity available | TensorRT-LLM |
+| Any guide mentioning TGI | Stale — TGI was archived in 2025 |
+
+Choose by *scheduling policy*, not "model loading": the engine decides batching, KV-cache carving, and prefill/decode interleave — that's the product. Verify the two free-money features in your config before benchmarking anything else: continuous batching (never accept static batching) and prefix caching on (2–5x on shared-system-prompt workloads, on by default in vLLM's V1 engine). The 2–5x serving-cost spread between right and wrong engine choice dwarfs every other self-hosting tuning knob.
+
 ## References
 
 - [vLLM](https://docs.vllm.ai/) — verified 2026-10-20
