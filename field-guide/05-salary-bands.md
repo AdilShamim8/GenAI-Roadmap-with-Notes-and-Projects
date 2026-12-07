@@ -1,7 +1,7 @@
 # Salary Bands (2026)
 
-> **Last verified:** 2026-10-20 · Sources: Levels.fyi, Built In, Glassdoor, Robert Half 2026 Salary Guide, KORE1 placement data (all US, all USD).
-> Salary sources disagree by design: Levels.fyi skews to Big Tech (median base ~$211K), national medians run ~$170-185K, and signed offers for genuine production-AI work cluster higher. Treat the ranges below as planning bands, not guarantees.
+> **Last verified:** 2026-12-07 · Sources: Levels.fyi, Built In, Glassdoor, Robert Half 2026 Salary Guide, Zelcast visa-wage filings (all US, all USD).
+> Salary sources disagree by design: Levels.fyi skews to Big Tech (median base ~$211K), certified visa-wage filings put the non-senior national median base at ~$135K, and signed offers for genuine production-AI work cluster higher. Treat the ranges below as planning bands, not guarantees.
 
 ## US bands
 
@@ -12,6 +12,8 @@
 | Senior AI eng | 6–9 | $180K–$280K | $220K–$350K+ | Production agents, evals, cost engineering |
 | Staff AI eng | 10+ | $250K–$400K+ | $350K–$600K+ | Cross-team architecture |
 | Principal+ AI eng | 12+ | $300K+ | $450K–$1M+ | Sets AI direction; top of band is frontier-lab territory |
+
+**The wage-filing floor.** Certified visa-wage filings (H-1B/H-1B1/E-3, excluding senior/staff/lead titles) put the US median base at $134,971, middle half $109,806–$172,802, across 534 filings from 362 employers in the twelve months to June 2026; San Francisco filings median $202,851, New York City $190,000, California $186,780, Texas $113,000 (Zelcast). Filings record base salary only — no equity — so treat them as the floor of each band, not the band itself.
 
 **The frontier-lab premium.** A small cohort (OpenAI, Anthropic, Google DeepMind, and hot research startups) pays far above these bands — senior packages at $700K+ total comp, and Levels.fyi's 2026 median *total comp* for an OpenAI engineer is ~$795K. At these levels, equity marks to secondary-sale prices and is genuinely illiquid.
 
@@ -53,8 +55,8 @@ European total comp at AI-native scaleups typically adds 15–40% on top through
 
 ## References
 
-- [Levels.fyi AI Engineer](https://www.levels.fyi/t/software-engineer/focus/ai-engineer) — verified 2026-10-20
-- [Built In AI/ML salaries](https://builtin.com/salaries) — verified 2026-10-20
-- [KORE1 AI Engineer Salary Guide 2026](https://www.kore1.com/ai-engineer-salary-guide) — verified 2026-10-20
-- [Robert Half 2026 Salary Guide (via Pin AI compensation benchmarks)](https://www.pin.com/blog/ai-compensation-salary-guide) — verified 2026-10-20
-- [Alexey Grigorev: After the interview (negotiation)](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/04-after-the-interview.md) — verified 2026-10-20
+- [Levels.fyi AI Engineer](https://www.levels.fyi/t/software-engineer/focus/ai-engineer) — verified 2026-12-07
+- [Built In AI/ML salaries](https://builtin.com/salaries) — verified 2026-12-07 (bot-blocked; answered 403)
+- [Zelcast: AI engineer salary in 2026 (visa-wage filings)](https://zelcast.com/writing/ai-engineer-salary) — verified 2026-12-07
+- [Robert Half 2026 Salary Guide (via Pin AI compensation benchmarks)](https://www.pin.com/blog/ai-compensation-salary-guide) — verified 2026-12-07
+- [Alexey Grigorev: After the interview (negotiation)](https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/04-after-the-interview.md) — verified 2026-12-07
