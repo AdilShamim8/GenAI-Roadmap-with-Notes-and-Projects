@@ -86,6 +86,18 @@ model.save_quantized(quant_path)
 - ❌ **Generic calibration data for domain models.** Calibration protects what it sees.
 - ❌ **Trusting published perplexity over your evals.** Average loss hides tail failures.
 
+## Decision framework
+
+| Hardware / situation | Format |
+|----------------------|--------|
+| GPU 2024+ (H100/Blackwell), official checkpoint exists | Hardware-native FP8 / MXFP4 / NVFP4 — near-lossless, no calibration, ecosystem-first support |
+| Pre-native hardware or no official quantized release | AWQ (edges GPTQ on activation-aware protection) |
+| CPU / Mac / llama.cpp deployments | GGUF (4–8-bit, pick per device memory) |
+| QLoRA training | bitsandbytes nf4 on the base — that's the technique's definition |
+| bf16 | Training baseline; fp16 only for legacy hardware (bf16 is preferred) |
+
+Remember *why* 4-bit often runs faster, not slower: decode is memory-bandwidth-bound, so spending precision to shrink weights buys bandwidth — the resource that was actually constraining you. Quality budget rule: ~1–2% loss is the usual price of a format jump; validate with a golden-set eval, not vibes, because per-model quantization sensitivity varies — especially code and math models.
+
 ## References
 
 - [llm-compressor (vLLM ecosystem)](https://github.com/vllm-project/llm-compressor) — verified 2026-10-20 — the maintained quantization path; AutoGPTQ is archived and TheBloke checkpoints are frozen ~2024
