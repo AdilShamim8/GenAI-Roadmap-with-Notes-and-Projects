@@ -111,6 +111,21 @@ The feedback channel closes the loop only if flagged outputs *become eval cases*
 - ❌ **Aggregate-only metrics.** Subgroup slices are where fairness failures live.
 - ❌ **Feedback that goes nowhere.** Flagged outputs must become eval cases.
 
+## Decision framework
+
+Pick controls by the failure they control, and design them as infrastructure:
+
+| Risk you carry | Pattern |
+|----------------|---------|
+| High-stakes actions (money, irreversible, external side effects) | Human-in-the-loop approval with a time budget |
+| Unexplainable incidents | Audit logging of every input/output/decision — forensics and compliance in one |
+| Unverifiable answers | Explainability: cited sources, visible reasoning trace |
+| Silent quality failures | Feedback channel — users flag what evals missed |
+| Consent / trust | Opt-out and override on AI features |
+| Skewed performance across your population | Bias testing per subgroup, per release |
+
+The bar to aim for: these are engineering controls for semantic failures — the same class as timeouts and retries, not compliance garnish. If a control can't be described in terms of the failure it prevents and its false-positive cost, it isn't designed yet. The same patterns that satisfy EU AI Act and sectoral regulators (HIPAA, GDPR, FCRA) produce better products — treat the overlap as a signal, not a coincidence.
+
 ## References
 
 - [EU AI Act](https://artificialintelligenceact.eu/) — verified 2026-10-20
