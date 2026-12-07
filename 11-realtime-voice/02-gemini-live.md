@@ -1,6 +1,6 @@
 # Gemini Live
 
-> **Level:** ADV · **Last verified:** 2026-10-20
+> **Level:** ADV · **Last verified:** 2026-10-20 · **Sources:** [Gemini Live API](https://ai.google.dev/gemini-api/docs/live), [Vertex AI docs](https://cloud.google.com/vertex-ai/generative-ai/docs)
 
 ## Why this matters
 
