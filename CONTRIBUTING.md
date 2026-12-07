@@ -44,6 +44,16 @@ When to use this vs alternatives.
 - [Title](url) — verified YYYY-MM-DD
 ```
 
+### Section conventions (what the checker enforces)
+
+`scripts/check_template.py` verifies every topic file against this template. Conventions it accepts:
+
+- **`## Code: <descriptive>`** — the Code section may carry any descriptive suffix ("Code: recursive splitter..."); the role marker is `## Code:`.
+- **`## Core concepts: <descriptive>`** — same pattern for Core concepts.
+- **Decision framework or equivalent** — a section named `Decision framework`, or an existing equivalent (`When to pick what`, `The decision matrix`, ...). New files should use `## Decision framework`.
+- **Code fences stay under 35 lines** (the template says 30; split long examples into logical blocks).
+- **Exemptions:** `README.md` index files and files titled "(Context Only)" (history/context primers with their own structure).
+
 ## Project file template
 
 Every folder under `projects/` must contain:
