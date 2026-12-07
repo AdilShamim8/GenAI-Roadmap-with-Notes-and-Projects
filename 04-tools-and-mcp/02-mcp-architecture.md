@@ -54,6 +54,29 @@ Servers and clients declare protocol versions on connect; mismatches negotiate d
 
 MCP solves *distribution and reuse*: one server, many hosts, zero per-host adapter code. If your tool is used by exactly one application that you also own, plain function calling (`01-function-calling-across-providers.md`) is simpler — fewer moving parts, no JSON-RPC, no capability negotiation. MCP earns its complexity the moment a second consumer appears (an IDE, a different team's agent, an off-the-shelf client) or when tool logic must run near the data (the Postgres server connects once; every host reuses that connection).
 
+## Code: minimal MCP session (list tools, call one)
+
+```python
+import asyncio
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main() -> None:
+    server = StdioServerParameters(command="python", args=["server.py"])
+    async with stdio_client(server) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()          # capability negotiation
+            tools = await session.list_tools()  # tools/list -> schemas
+            result = await session.call_tool(   # tools/call -> handler body
+                "query_sales", {"region": "EU", "limit": 10},
+            )
+            print(result.content)              # host decides what the model sees
+
+asyncio.run(main())
+```
+
+The host's job in five lines: negotiate, list, call, return — everything between is the server's handler and the protocol's framing.
+
 ## Production concerns
 
 - **Latency:** stdio is fast (no network). HTTP adds RTT per tool call — for chatty agents (10+ tool calls per task), remote-MCP latency compounds; co-locate servers with data and keep round-trips down.
