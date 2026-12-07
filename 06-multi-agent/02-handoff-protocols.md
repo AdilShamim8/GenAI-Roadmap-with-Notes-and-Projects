@@ -112,6 +112,17 @@ billing_tool = billing.as_tool(
 - ❌ **Handing off without declaring what's done.** Duplicated work.
 - ❌ **Untyped handoffs in production.** Conventions fail silently; contracts fail loudly.
 
+## Decision framework
+
+| Situation | Handoff style |
+|-----------|---------------|
+| Production multi-agent, contract must be checkable | State-based (typed schema) — schema mismatch is a loud error |
+| Quick prototypes, OpenAI Agents SDK ergonomics | Message-based — accept that B improvises on ambiguity |
+| Agents share a corpus of evolving artifacts | Shared blackboard — but write ownership rules or "last write wins" corrupts state |
+| Task context is ambiguous by nature | Distill *toward B's job*: keep what B's task depends on, drop what only mattered to A |
+
+Two rules regardless of style: always define the return protocol (when is B done, what shape comes back — the half everyone forgets), and prefer loud failures over silent ones — conventions fail silently ("B understood differently"), contracts fail loudly (schema mismatch). Loud is fixable in minutes; silent is a debugging week.
+
 ## References
 
 - [OpenAI Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/) — verified 2026-10-20
