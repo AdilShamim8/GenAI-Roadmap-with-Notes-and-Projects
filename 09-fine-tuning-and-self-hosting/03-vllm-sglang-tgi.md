@@ -6,7 +6,7 @@
 
 If you're self-hosting, the serving framework determines your throughput, latency, and cost. The serious open-source options in 2026 are vLLM (v0.30.x) and SGLang, plus NVIDIA's TensorRT-LLM for maximum-throughput NVIDIA deployments. Hugging Face TGI was archived in 2025 — existing guides referencing it are stale. Pick wrong and you'll pay 2–5x more for the same throughput. The expert framing: these engines are not "model loaders" — they are *schedulers* whose product is GPU utilization. The model just sits there; the engine decides which requests batch together, how KV-cache memory is carved up, and when prefill yields to decode. Every differentiator in the comparison is a scheduling policy.
 
-## The comparison
+## Core concepts: the comparison
 
 | Dimension | vLLM | SGLang | TGI |
 |-----------|------|--------|-----|
