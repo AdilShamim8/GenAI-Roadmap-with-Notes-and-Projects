@@ -111,6 +111,20 @@ def bakeoff(model_embed, gold_pairs, k=10):
 - ❌ **Picking by leaderboard #1 without a local bake-off.** MTEB averages ≠ your domain.
 - ❌ **Assuming stable model names mean stable vectors.** Monitor a recall canary; plan re-index runs.
 
+## Decision framework
+
+Choose by deployment constraint first, then validate with a local bake-off — never by leaderboard row:
+
+| Constraint | Pick | Why |
+|------------|------|-----|
+| Fastest strong baseline, API OK | OpenAI `text-embedding-3-large` | Strong retrieval, Matryoshka truncation, ubiquitous SDK support |
+| Multilingual or text+image+PDF corpus | Cohere `embed-v5.0-pro` | Native multimodal, 128K context, 256–2048 dims |
+| Must self-host (data residency, cost at scale) | Qwen3-Embedding or BGE-M3 | Top open-weight quality; BGE-M3 emits dense+sparse+colbert from one pass |
+| Code-heavy corpus | Code-trained variant (Qwen3-Embedding code) | Generic embedders miss identifier-level matches |
+| Storage/speed tight | Low-dim model (768) or Matryoshka truncation | 3072-dim costs ~4x storage for single-digit recall gains |
+
+Before committing: run a ~500-pair bake-off on your own traffic (recall@k for 3-4 finalists) — MTEB averages don't transfer to your domain. After committing: pin the model version in config, because swapping later means re-embedding the corpus, invalidating caches, and re-validating every retrieval eval. Pick like you're marrying it; the escape hatch (Matryoshka truncation) only shrinks dimensions, not models.
+
 ## References
 
 - [MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) — verified 2026-10-20
