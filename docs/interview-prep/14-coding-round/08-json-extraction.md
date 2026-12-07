@@ -44,7 +44,9 @@ def extract_json(text: str) -> dict:
     raise ValueError("unbalanced JSON object")
 
 # --- self-test ---
-assert extract_json('Sure! Here it is:\n```json\n{"a": 1}\n```\nDone.') == {"a": 1}
+FENCE = "`" * 3   # build fenced markdown without literal fences in this block
+fenced = "Sure! Here it is:\n" + FENCE + "json\n" + '{"a": 1}' + "\n" + FENCE + "\nDone."
+assert extract_json(fenced) == {"a": 1}
 assert extract_json('prefix {"outer": {"inner": "has } brace"}} suffix') == {
     "outer": {"inner": "has } brace"}
 }
