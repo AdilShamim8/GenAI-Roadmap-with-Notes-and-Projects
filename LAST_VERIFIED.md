@@ -87,7 +87,6 @@
 | Levels.fyi AI engineer median base ~$211K (Big Tech skew); OpenAI median total comp ~$795K | https://www.levels.fyi/t/software-engineer/focus/ai-engineer | 2026-12-07 |
 | Robert Half 2026: AI/ML roles took the largest 2026 starting-salary gains of any tech specialty (+4.1%) | https://www.pin.com/blog/ai-compensation-salary-guide | 2026-12-07 |
 
-
 ## Eval datasets catalog
 
 | Claim | Source URL | Last verified |
