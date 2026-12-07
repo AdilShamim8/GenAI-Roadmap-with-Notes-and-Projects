@@ -105,6 +105,18 @@ print(f"95% CI for improvement: [{lo:.3f}, {hi:.3f}]")
 - ❌ **Peeking / optional stopping.** Fix n before the test.
 - ❌ **p-value without effect size.** The CI is the decision quantity.
 
+## Decision framework
+
+| Question | Tool |
+|----------|------|
+| Is A better than B? | Paired comparison on the same golden set, 3+ seeds per (prompt, example), then a test — never eyeballed deltas |
+| Binary outcomes (pass/fail) | McNemar's test |
+| Continuous/granular scores | Wilcoxon signed-rank |
+| Is the difference worth shipping? | Effect size plus significance — a significant 1-point gain on a 100-case set is real but may not matter |
+| How many eval cases do I need? | Power analysis after the first run; before that, don't report deltas at all below ~30 paired cases |
+
+Ship rule: no comparison without (1) same dataset, (2) multiple seeds, (3) paired test, (4) effect size. The most common evals mistake remains "85% vs 82%, ship it" — on 100 examples that difference is noise until a paired test says otherwise. A/B tests in production inherit the same bar, plus guard against novelty effects with a 2-week holdout.
+
 ## References
 
 - [Evals for LLMs — Hamel Husain](https://hamel.dev/blog/posts/evals/) — verified 2026-10-20
