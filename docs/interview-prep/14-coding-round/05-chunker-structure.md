@@ -7,11 +7,13 @@
 Split a markdown document into chunks of at most `max_chars`, but never split a fenced code block or a table; prefer splitting on structural boundaries (headings, paragraphs) over mid-sentence.
 
 ```python
+FENCE = "`" * 3  # avoid literal fences inside this code block
+
 def split_structured(text: str, max_chars: int = 500) -> list[str]:
     # Pass 1: atomic units — headings, fenced blocks, tables, paragraphs.
     units, buf, in_fence = [], [], False
     for line in text.splitlines(keepends=True):
-        if line.lstrip().startswith("```"):
+        if line.lstrip().startswith(FENCE):
             in_fence = not in_fence
             buf.append(line)
             if not in_fence:                 # fence closed -> flush atomic
@@ -39,21 +41,13 @@ def split_structured(text: str, max_chars: int = 500) -> list[str]:
     return [c for c in (ch.strip() for ch in chunks) if c]
 
 # --- self-test ---
-doc = """# Title
-
-Intro paragraph with some words.
-
-```python
-def f():
-    return 1
-```
-
-| a | b |
-|---|---|
-| 1 | 2 |
-
-Closing paragraph.
-"""
+doc_lines = ["# Title", "", "Intro paragraph with some words.", "",
+            FENCE + "python",
+            "def f():",
+            "    return 1",
+            FENCE,
+            "", "| a | b |", "|---|---|", "| 1 | 2 |", "", "Closing paragraph."]
+doc = "\n".join(doc_lines) + "\n"
 chunks = split_structured(doc, max_chars=60)
 joined = "\n".join(chunks)
 assert "def f():" in joined and "return 1" in joined   # code intact
