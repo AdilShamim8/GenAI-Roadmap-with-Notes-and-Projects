@@ -75,6 +75,24 @@ The Act entered into force 2024-08-01. Prohibited-practice bans applied 2025-02-
 
 The expert read on GPAI obligations: the provider's training-data summary and copyright disclosures flow *to you* as a deployer, and your duty is to *use* them — the chain-of-interest rules mean a downstream complaint can ask what you knew about the model you deployed. Your audit doc, with dated snapshots and card references, is precisely the artifact that answers that question. Note also the risk-tiering homework: knowing whether your use is limited-risk vs high-risk is *your* classification to make and defend, not the provider's — and it determines which obligations (documentation, human oversight, logging) apply to you.
 
+## Code: a model-card audit entry (the artifact an auditor asks for)
+
+```python
+AUDIT_ENTRY = {
+    "model": "claude-sonnet-5.5@2026-09-28",       # dated snapshot, not alias
+    "card_reviewed": "2026-12-07",
+    "known_limitations_accepted": [
+        "hallucination-prone on citation extraction (card: 'may fabricate refs')",
+    ],
+    "compensating_control": "faithfulness eval gate in CI + citations rendered to user",
+    "decision": "accept risk",
+    "owner": "eng-lead@acme.dev",
+    "next_review": "on card update or model migration",
+}
+```
+
+The entry turns "we knew and accepted this risk in writing" into a timestamped artifact — the difference between a documented decision and negligence in a regulatory incident.
+
 ## Production concerns
 
 - **Latency:** None.
