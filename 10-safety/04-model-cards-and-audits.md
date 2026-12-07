@@ -90,6 +90,17 @@ The expert read on GPAI obligations: the provider's training-data summary and co
 - ❌ **Auditing aliases, not snapshots.** The card you cite must describe the weights you run.
 - ❌ **Limitations without actions.** Every card limitation gets a routing rule, a mitigation, or a written acceptance.
 
+## Decision framework
+
+| Question | Rule |
+|----------|------|
+| Which card sections matter most? | Limitations first (they become your incidents), subgroup evals second (averages hide 10-point deltas on your population) |
+| Rolling alias in production? | Pin the dated snapshot in your audit doc — the card must correspond to the weights you actually run |
+| How to prove engagement? | An audit doc: which limitation you read, what you decided, who signed off — "we knew and accepted this risk in writing" vs "we never looked" is the difference between a documented decision and negligence |
+| When to re-audit? | Every model migration (`../08-production/06-model-versioning-migration.md`) and every card update under a pinned snapshot |
+
+The card is risk information the provider hands you for free; under the EU AI Act's distribution-of-responsibility model, engaging with it in writing is both the ethical move and the liability move. Five minutes of reading, documented, is the cheapest risk control in the stack.
+
 ## References
 
 - [Model Cards for Model Reporting (paper)](https://arxiv.org/abs/1810.03993) — verified 2026-10-20
