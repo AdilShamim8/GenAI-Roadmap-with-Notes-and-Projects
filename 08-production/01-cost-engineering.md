@@ -119,6 +119,19 @@ Task type comes from *your call site* (you know what you're asking for), which i
 - ❌ **Difficulty-classifier routing.** Misroutes concentrate exactly on the queries that matter; route by task type.
 - ❌ **Uncapped output lengths.** Output tokens are the expensive class; `max_completion_tokens` is a one-line cost control.
 
+## Decision framework
+
+Apply the levers in order — they compose multiplicatively:
+
+1. **Prompt caching** — trivial effort, 50–90% on cached input; do it first, always.
+2. **Model routing** — biggest spread (50–80% on simple queries); do it once traffic is heterogeneous.
+3. **Sub-task right-sizing** — cheap models for extraction/classification sub-steps (60–90%).
+4. **Batch APIs** — 50% on the async third of workloads; lowest effort after caching.
+5. **Prompt compression** — 20–40% on long-context pipelines.
+6. **Self-hosting** — 70%+ at high volume but only breaks even at predictable steady state (`../09-fine-tuning-and-self-hosting/05-breakeven-math.md`).
+
+Cost belongs in design reviews, not firefighting: model choice, caching, and routing are architecture decisions made once. Measure cost per *successful outcome* (resolved ticket, accepted answer), not per request — a cheap model that doubles retries is the expensive one.
+
 ## References
 
 - [OpenAI Batch API](https://platform.openai.com/docs/guides/batch) — verified 2026-10-20
