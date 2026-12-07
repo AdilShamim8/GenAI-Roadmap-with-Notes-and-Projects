@@ -124,6 +124,20 @@ Deduplication matters: three child hits inside one parent should return *one* pa
 - ❌ **Tuning chunk size before adding parent-expansion.** You're optimizing the wrong variable.
 - ❌ **Chunking by tokens without testing recall.** Always measure — corpus-dependence is large.
 
+## Decision framework
+
+Pick the strategy by corpus shape and quality bar, then upgrade in this order — strategy → decoupling → contextual prefix → size tuning:
+
+| Situation | Start with | Upgrade path |
+|-----------|-----------|---------------|
+| Prototype / eval corpus < 1K docs | Recursive character, 512 tokens | Add parent-expansion before touching size |
+| Markdown / HTML / code corpus | Structure-aware (headings, fences) | Keep code blocks intact; tables never split |
+| High-stakes retrieval (support, legal, finance) | Structure-aware + parent-expansion | Add contextual prefixes; expect 49–67% fewer retrieval failures |
+| Long-form narrative, homogeneous prose | Semantic or late chunking | Late chunking if your embedder has 8K+ context |
+| Recall stuck despite tuning | Stop tuning size | Fix boundaries first (tables/code), then decouple retrieve/embed units |
+
+Rules of thumb that survive production: parent-expansion beats chunk-size tuning almost every time; overlap is a patch for boundary bugs — fix the boundary instead; contextual prefixes are index-time cost only, so they amortize; and never choose a strategy by retrieval metrics alone — chunking that lifts recall@10 can sink answer quality. Measure end-to-end.
+
 ## References
 
 - [Anthropic: Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) — verified 2026-10-20
