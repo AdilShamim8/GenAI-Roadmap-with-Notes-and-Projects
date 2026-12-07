@@ -1,6 +1,6 @@
 # Project 11 Spotlight: GraphRAG Over a Codebase
 
-> How to present project 11 in interviews. Source: [`projects/11-graphrag-over-codebase/`](../../projects/11-graphrag-over-codebase/README.md) — 4 tests, repo -> tree-sitter chunker -> entity extraction -> graph -> community summaries -> query.
+> How to present project 11 in interviews. Source: [`projects/11-graphrag-over-codebase/`](../../../projects/11-graphrag-over-codebase/README.md) — 4 tests, repo -> tree-sitter chunker -> entity extraction -> graph -> community summaries -> query.
 
 ## The 30-second pitch
 

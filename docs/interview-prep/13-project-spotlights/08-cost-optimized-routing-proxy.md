@@ -1,6 +1,6 @@
 # Project 08 Spotlight: Cost-Optimized Routing Proxy
 
-> How to present project 08 in interviews. Source: [`projects/08-cost-optimized-routing-proxy/`](../../projects/08-cost-optimized-routing-proxy/README.md) — 3 tests, request -> classifier -> tiered models -> cost telemetry.
+> How to present project 08 in interviews. Source: [`projects/08-cost-optimized-routing-proxy/`](../../../projects/08-cost-optimized-routing-proxy/README.md) — 3 tests, request -> classifier -> tiered models -> cost telemetry.
 
 ## The 30-second pitch
 

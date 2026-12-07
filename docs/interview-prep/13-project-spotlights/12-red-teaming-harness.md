@@ -1,6 +1,6 @@
 # Project 12 Spotlight: Red-Teaming Harness
 
-> How to present project 12 in interviews. Source: [`projects/12-red-teaming-harness/`](../../projects/12-red-teaming-harness/README.md) — 4 tests, agent endpoint -> Garak probes -> PyRIT attacks -> custom probes -> vulnerability report + mitigation tracker.
+> How to present project 12 in interviews. Source: [`projects/12-red-teaming-harness/`](../../../projects/12-red-teaming-harness/README.md) — 4 tests, agent endpoint -> Garak probes -> PyRIT attacks -> custom probes -> vulnerability report + mitigation tracker.
 
 ## The 30-second pitch
 

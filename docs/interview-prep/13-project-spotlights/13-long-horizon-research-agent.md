@@ -1,6 +1,6 @@
 # Project 13 Spotlight: Long-Horizon Research Agent
 
-> How to present project 13 in interviews. Source: [`projects/13-long-horizon-research-agent/`](../../projects/13-long-horizon-research-agent/README.md) — 5 tests, planner -> task queue -> workers -> Postgres checkpoints -> critic -> human escalation.
+> How to present project 13 in interviews. Source: [`projects/13-long-horizon-research-agent/`](../../../projects/13-long-horizon-research-agent/README.md) — 5 tests, planner -> task queue -> workers -> Postgres checkpoints -> critic -> human escalation.
 
 ## The 30-second pitch
 

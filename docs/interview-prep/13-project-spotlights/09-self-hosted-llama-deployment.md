@@ -1,6 +1,6 @@
 # Project 09 Spotlight: Self-Hosted Llama Deployment
 
-> How to present project 09 in interviews. Source: [`projects/09-self-hosted-llama-deployment/`](../../projects/09-self-hosted-llama-deployment/README.md) — 4 tests, vLLM (AWQ, prefix cache) -> OpenAI-compatible API -> Prometheus -> Grafana.
+> How to present project 09 in interviews. Source: [`projects/09-self-hosted-llama-deployment/`](../../../projects/09-self-hosted-llama-deployment/README.md) — 4 tests, vLLM (AWQ, prefix cache) -> OpenAI-compatible API -> Prometheus -> Grafana.
 
 ## The 30-second pitch
 

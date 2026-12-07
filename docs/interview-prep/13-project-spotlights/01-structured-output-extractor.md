@@ -1,6 +1,6 @@
 # Project 01 Spotlight: Structured Output Extractor
 
-> How to present project 01 in interviews. Source: [`projects/01-structured-output-extractor/`](../../projects/01-structured-output-extractor/README.md) — 14 tests, eval metrics: `field_accuracy`, `schema_conformance`, `refusal_rate`.
+> How to present project 01 in interviews. Source: [`projects/01-structured-output-extractor/`](../../../projects/01-structured-output-extractor/README.md) — 14 tests, eval metrics: `field_accuracy`, `schema_conformance`, `refusal_rate`.
 
 ## The 30-second pitch
 

@@ -1,6 +1,6 @@
 # Project 03 Spotlight: MCP Server for Postgres
 
-> How to present project 03 in interviews. Source: [`projects/03-mcp-server-for-postgres/`](../../projects/03-mcp-server-for-postgres/README.md) — 11 tests, MCP Python SDK -> connection pool -> schema introspection -> query executor -> row serializer.
+> How to present project 03 in interviews. Source: [`projects/03-mcp-server-for-postgres/`](../../../projects/03-mcp-server-for-postgres/README.md) — 11 tests, MCP Python SDK -> connection pool -> schema introspection -> query executor -> row serializer.
 
 ## The 30-second pitch
 

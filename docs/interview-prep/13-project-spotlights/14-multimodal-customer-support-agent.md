@@ -1,6 +1,6 @@
 # Project 14 Spotlight: Multimodal Customer Support Agent
 
-> How to present project 14 in interviews. Source: [`projects/14-multimodal-customer-support-agent/`](../../projects/14-multimodal-customer-support-agent/README.md) — 5 tests, multimodal input -> triage -> RAG (docs + screenshots) -> Claude Sonnet 5.5 with vision -> human escalation.
+> How to present project 14 in interviews. Source: [`projects/14-multimodal-customer-support-agent/`](../../../projects/14-multimodal-customer-support-agent/README.md) — 5 tests, multimodal input -> triage -> RAG (docs + screenshots) -> Claude Sonnet 5.5 with vision -> human escalation.
 
 ## The 30-second pitch
 

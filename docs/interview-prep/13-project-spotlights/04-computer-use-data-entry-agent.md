@@ -1,6 +1,6 @@
 # Project 04 Spotlight: Computer-Use Data Entry Agent
 
-> How to present project 04 in interviews. Source: [`projects/04-computer-use-data-entry-agent/`](../../projects/04-computer-use-data-entry-agent/README.md) — 7 tests, stack: Anthropic computer use, browser automation.
+> How to present project 04 in interviews. Source: [`projects/04-computer-use-data-entry-agent/`](../../../projects/04-computer-use-data-entry-agent/README.md) — 7 tests, stack: Anthropic computer use, browser automation.
 
 ## The 30-second pitch
 

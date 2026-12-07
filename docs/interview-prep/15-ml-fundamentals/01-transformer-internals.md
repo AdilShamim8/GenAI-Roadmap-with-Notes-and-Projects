@@ -25,4 +25,4 @@ Three properties, in order of importance: (1) **parallel over positions** — re
 
 ## What gets you the senior nod
 
-Connecting internals to serving: QKᵀ n² is *prefill* compute; decode is one row at a time using cached K/V — so TTFT scales with input length, TPS doesn't, and every latency budget in [`08-production/02-latency-slos.md`](../../08-production/02-latency-slos.md) falls out of this one split. The math isn't trivia; it's the API's physics.
+Connecting internals to serving: QKᵀ n² is *prefill* compute; decode is one row at a time using cached K/V — so TTFT scales with input length, TPS doesn't, and every latency budget in [`08-production/02-latency-slos.md`](../../../08-production/02-latency-slos.md) falls out of this one split. The math isn't trivia; it's the API's physics.

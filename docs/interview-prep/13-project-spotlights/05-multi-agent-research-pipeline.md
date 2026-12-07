@@ -1,6 +1,6 @@
 # Project 05 Spotlight: Multi-Agent Research Pipeline
 
-> How to present project 05 in interviews. Source: [`projects/05-multi-agent-research-pipeline/`](../../projects/05-multi-agent-research-pipeline/README.md) — 4 tests, Planner -> Researcher -> Writer -> Critic loop.
+> How to present project 05 in interviews. Source: [`projects/05-multi-agent-research-pipeline/`](../../../projects/05-multi-agent-research-pipeline/README.md) — 4 tests, Planner -> Researcher -> Writer -> Critic loop.
 
 ## The 30-second pitch
 

@@ -1,6 +1,6 @@
 # Project 07 Spotlight: Eval-Driven Prompt Refinement Harness
 
-> How to present project 07 in interviews. Source: [`projects/07-eval-driven-prompt-refinement/`](../../projects/07-eval-driven-prompt-refinement/README.md) — 4 tests, promptfoo + LLM judge + baseline diffing + ship/block.
+> How to present project 07 in interviews. Source: [`projects/07-eval-driven-prompt-refinement/`](../../../projects/07-eval-driven-prompt-refinement/README.md) — 4 tests, promptfoo + LLM judge + baseline diffing + ship/block.
 
 ## The 30-second pitch
 

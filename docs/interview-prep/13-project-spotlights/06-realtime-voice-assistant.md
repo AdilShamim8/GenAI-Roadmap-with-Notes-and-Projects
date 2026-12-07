@@ -1,6 +1,6 @@
 # Project 06 Spotlight: Realtime Voice Assistant
 
-> How to present project 06 in interviews. Source: [`projects/06-realtime-voice-assistant/`](../../projects/06-realtime-voice-assistant/README.md) — 4 tests, browser mic -> WebSocket -> OpenAI Realtime API -> audio out + tool calls.
+> How to present project 06 in interviews. Source: [`projects/06-realtime-voice-assistant/`](../../../projects/06-realtime-voice-assistant/README.md) — 4 tests, browser mic -> WebSocket -> OpenAI Realtime API -> audio out + tool calls.
 
 ## The 30-second pitch
 

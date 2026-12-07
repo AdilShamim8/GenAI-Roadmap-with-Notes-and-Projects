@@ -1,6 +1,6 @@
 # KV Cache and Prefill — The Two-Phase Inference Story
 
-> **Level:** INT → ADV · **Last verified:** 2026-12-07 · **Sources:** [vLLM PagedAttention paper](https://arxiv.org/abs/2309.06180), [KV cache mechanics](../../00-foundations/02-kv-cache-and-inference.md)
+> **Level:** INT → ADV · **Last verified:** 2026-12-07 · **Sources:** [vLLM PagedAttention paper](https://arxiv.org/abs/2309.06180), [KV cache mechanics](../../../00-foundations/02-kv-cache-and-inference.md)
 
 ## The two phases
 

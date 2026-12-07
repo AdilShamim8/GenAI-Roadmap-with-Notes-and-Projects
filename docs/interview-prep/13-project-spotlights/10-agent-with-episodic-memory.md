@@ -1,6 +1,6 @@
 # Project 10 Spotlight: Agent With Episodic Memory
 
-> How to present project 10 in interviews. Source: [`projects/10-agent-with-episodic-memory/`](../../projects/10-agent-with-episodic-memory/README.md) — 4 tests, conversation -> memory writer (extract facts) -> vector store -> per-turn retrieval.
+> How to present project 10 in interviews. Source: [`projects/10-agent-with-episodic-memory/`](../../../projects/10-agent-with-episodic-memory/README.md) — 4 tests, conversation -> memory writer (extract facts) -> vector store -> per-turn retrieval.
 
 ## The 30-second pitch
 

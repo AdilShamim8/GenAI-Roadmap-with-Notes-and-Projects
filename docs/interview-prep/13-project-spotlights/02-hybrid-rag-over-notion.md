@@ -1,6 +1,6 @@
 # Project 02 Spotlight: Hybrid RAG Over a Notion Workspace
 
-> How to present project 02 in interviews. Source: [`projects/02-hybrid-rag-over-notion/`](../../projects/02-hybrid-rag-over-notion/README.md) — 15 tests, stack: pgvector, BGE-M3, BGE Reranker, FastAPI, ragas.
+> How to present project 02 in interviews. Source: [`projects/02-hybrid-rag-over-notion/`](../../../projects/02-hybrid-rag-over-notion/README.md) — 15 tests, stack: pgvector, BGE-M3, BGE Reranker, FastAPI, ragas.
 
 ## The 30-second pitch
 

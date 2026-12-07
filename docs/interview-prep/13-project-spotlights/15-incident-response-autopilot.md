@@ -1,6 +1,6 @@
 # Project 15 Spotlight: Incident Response Autopilot
 
-> How to present project 15 in interviews. Source: [`projects/15-incident-response-autopilot/`](../../projects/15-incident-response-autopilot/README.md) — 4 tests, alert webhook -> agent reads logs/traces -> drafts RCA -> opens remediation PR -> human review.
+> How to present project 15 in interviews. Source: [`projects/15-incident-response-autopilot/`](../../../projects/15-incident-response-autopilot/README.md) — 4 tests, alert webhook -> agent reads logs/traces -> drafts RCA -> opens remediation PR -> human review.
 
 ## The 30-second pitch
 
