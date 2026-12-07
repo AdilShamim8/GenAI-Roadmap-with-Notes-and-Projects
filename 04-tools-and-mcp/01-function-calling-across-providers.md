@@ -141,6 +141,18 @@ for block in resp.content:
 - ❌ **Raising exceptions on tool failure instead of returning error results.** You lose the model's one-turn self-correction.
 - ❌ **Unvalidated strictness assumptions.** `strict: true` constrains OpenAI's decoder; it does nothing on providers that ignore unknown fields — your validation layer is the real contract.
 
+## Decision framework
+
+| Decision | Guidance |
+|----------|----------|
+| Picking a stack | Match your provider's semantics first (pairing discipline, argument typing); every harness-level fix is portable later |
+| Porting between providers | Write the loop yourself once — the loop is yours on every provider; loop-level failure modes (iteration caps, duplicate-call detection, argument validation) don't port automatically |
+| Model "can't call tools reliably" | Diagnose which third fails: selection (tool descriptions), formulation (schema strictness), orchestration (loop design) — usually a design problem, not a model limit |
+| Anthropic ports specifically | Answer every `tool_use` with a `tool_result` in the very next message, even failures, or expect a 400 naming tool_use ids |
+| Loose argument types (Gemini) | Declare parameter types in the schema; loose schemas produce loose types |
+
+Split the problem into selection / formulation / orchestration before blaming the model; fix the cheapest third first — tool descriptions and schemas are usually a day of work, loop redesign is a week.
+
 ## References
 
 - [OpenAI function calling (Responses API)](https://developers.openai.com/api/docs/guides/function-calling) — verified 2026-10-20
