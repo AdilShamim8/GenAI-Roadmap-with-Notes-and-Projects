@@ -112,6 +112,18 @@ The transport decision is really an *audio-path* decision: WebRTC puts audio cap
 - ❌ **Silent tool calls.** Voice UX needs filled waiting time — enable or design backfill.
 - ❌ **Destructive actions without spoken confirmation.** No text filter catches a spoken mistake.
 
+## Decision framework
+
+| Need | Choice |
+|------|--------|
+| Sub-second conversational voice (support, coaching, scribes) | Realtime speech-to-speech — the native-audio loop is the whole point |
+| "Chat with TTS" can tolerate 2–3s turns | ASR → LLM → TTS pipeline — cheaper, debuggable per stage, toolchain-friendly |
+| Latency budget tightest on first response | Stream audio in, buffer early, and put function-call results back into the session rather than serializing a new call |
+| Telephony/SIP integration | Realtime API's SIP transport rather than bridging your own telephony stack |
+| Determinism / compliance logging | Transcript events as the system of record; audio itself for disputes |
+
+The architecture decision precedes the API decision: speech-to-speech perceives and generates audio natively (prosody, interruption, backchannel all live in the model), while a bolted-on pipeline gives you per-stage control at the price of serial latency. Everything unusual about the API — event streams, session objects, buffer semantics — exists to serve the native loop; fight it and you'll rebuild the pipeline you left.
+
 ## References
 
 - [OpenAI Realtime API](https://developers.openai.com/api/docs/realtime) — verified 2026-10-20
