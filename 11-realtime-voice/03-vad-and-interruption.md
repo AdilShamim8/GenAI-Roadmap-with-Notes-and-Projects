@@ -131,6 +131,18 @@ Also: without **acoustic echo cancellation**, your mic hears your own speaker ou
 - ❌ **Energy-only VAD in 2026.** Silero-class neural VAD is small, fast, free — use it.
 - ❌ **One VAD profile for all environments.** Car ≠ office; profile per deployment.
 
+## Decision framework
+
+| Tuning question | Rule |
+|-----------------|------|
+| Silence duration | Bias patient (500ms+): cutting off a mid-thought user feels broken immediately; extra patience feels like thinking |
+| The exception | Be aggressive *after* clear end-of-turn signals (declaratives, falling prosody) — that's where impatience pays |
+| Noise environment | Raise the threshold, accept missing quiet speech; lower it only in controlled quiet rooms |
+| Energy VAD not enough | Move up the hierarchy: semantic/prosodic turn detection on top of energy, not instead of it |
+| Interruption handling | Cancel in-flight generation on barge-in *fast* — a model that keeps talking over the user for 300ms reads as broken |
+
+VAD is a turn-taking policy encoded as signal processing — the parameters are social compromises, not DSP constants. Tune against recordings of *your* users (accents, background noise, pace), and re-tune per deployment environment; a threshold that works in a quiet office fails in a car.
+
 ## References
 
 - [Silero VAD](https://github.com/snakers4/silero-vad) — verified 2026-10-20
