@@ -140,6 +140,20 @@ app = g.compile()
 - ❌ **Prose handoffs between agents.** Structured outputs make worker results parseable, compact, and debuggable.
 - ❌ **No correlation ids.** Multi-agent debugging without causality traces is guesswork.
 
+## Decision framework
+
+First question, always: do you need multi-agent at all? Only a *specific* trigger justifies it — context isolation, wall-clock parallelism, tool/permission separation, or model specialization. Otherwise a single agent with good tools wins.
+
+| Trigger you actually have | Topology |
+|---------------------------|----------|
+| One trusted coordinator, subtasks sequential or mixed | Supervisor (default first multi-agent step) |
+| Two-three fixed stages, each with clear output format | Pipeline / prompt-chaining (simplest multi-agent form) |
+| Input heterogeneity (route by type/language/domain) | Router |
+| Deep org-like decomposition, teams of teams | Hierarchical (only at real scale — layers of supervision add latency and lose context at every hop) |
+| No stable decomposition, peer agents negotiate | Peer-to-peer market (hardest to debug; rarely the answer) |
+
+Two properties decide everything downstream: where control lives (who decides the next step) and how context flows (what each agent sees). Debug the failures against those two — duplication means two agents both thought they owned the task; drift means context didn't carry the goal; deadlock means control wasn't anywhere.
+
 ## References
 
 - [LangGraph: Multi-agent concepts](https://docs.langchain.com/oss/python/langchain/multi-agent) — verified 2026-10-20
