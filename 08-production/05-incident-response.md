@@ -1,6 +1,6 @@
 # Incident Response for Agents
 
-> **Level:** ADV · **Last verified:** 2026-10-20
+> **Level:** ADV · **Last verified:** 2026-10-20 · **Sources:** [Google SRE: Incident Response](https://sre.google/sre-book/incident-response/)
 
 ## Why this matters
 
