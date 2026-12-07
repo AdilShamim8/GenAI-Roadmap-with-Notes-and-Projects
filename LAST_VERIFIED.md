@@ -7,22 +7,22 @@
 
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
-| All 15 portfolio projects implemented with offline-tested code (01 extractor 14 tests, 02 hybrid RAG 15, 03 MCP guard 11, 04 data-entry 7, 05 research pipeline 4, 06 voice session 4, 07 eval refinement 4, 08 routing proxy 3, 09 deploy config 4, 10 episodic memory 4, 11 code graphrag 4, 12 red-team harness 4, 13 long-horizon 5, 14 multimodal 5, 15 IR autopilot 4) | local pytest sweeps, 2026-11-26 | 2026-11-26 |
-| Interview-prep track added: docs/interview-prep/ (README + 11 topic Q&A + 4 system-design walkthroughs) | docs/interview-prep/ | 2026-11-26 |
-| OpenAI GPT-6 family current: Astra ($10/$1/$50 per 1M in/cached/out), Sol and 6.1 Sol ($2/$10), Luna ($0.10/$0.50), 1.05M-token context | https://developers.openai.com/api/docs/pricing | 2026-10-20 |
-| OpenAI GPT-5.6 line still served: Sol ($4/$20, promotional), Terra ($2/$12), Luna ($0.20/$1.20); GPT-5.5 ($5/$30); GPT-5.4 ($2.50/$15); GPT-5.5 Pro ($30/$180) | https://developers.openai.com/api/docs/pricing | 2026-10-20 |
-| OpenAI Batch API is 50% off input and output; cached input priced separately per model | https://developers.openai.com/api/docs/pricing | 2026-10-20 |
-| OpenAI open-weight models gpt-oss-120b and gpt-oss-20b released August 5, 2025 (Apache-2.0) | https://openai.com/index/introducing-gpt-oss/ | 2026-10-20 |
-| OpenAI o-series (o1, o3, o4-mini) superseded within the GPT-5.x/6 thinking lines; o3 sunset in 2025 | https://developers.openai.com/codex/whats-new/ | 2026-10-20 |
-| Anthropic Claude Opus 5.5 released September 22, 2026 ($4/$20 per 1M in/out; cache reads $0.20) | https://www.anthropic.com/claude-opus-5-5 | 2026-10-20 |
-| Anthropic Claude Sonnet 5.5 released September 28, 2026 ($2/$10; cache reads $0.20; 1M context) | https://www.anthropic.com/claude-sonnet-5-5 | 2026-10-20 |
-| Anthropic Claude Haiku 5.5 released October 7, 2026 ($0.10/$0.50 up to 100K tokens, then $0.50/$2.50; effort parameter) | https://www.anthropic.com/claude-haiku-5-5 | 2026-10-20 |
-| Anthropic prompt caching: cache writes 1.25x base (5 min) or 2x (1 hour); cache reads 0.1x; Batch API 50% off | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | 2026-10-20 |
-| Google Gemini 3.8 Flash ($0.75/$3.75), 3.5 Flash-Lite ($0.30/$2.50), 3.1 Pro Preview ($2/$12; $4/$18 beyond 200K) | https://ai.google.dev/gemini-api/docs/pricing | 2026-10-20 |
-| Google limited new-project access to Gemini 2.5 (Sept 18, 2026); directs new projects to 3.5 Flash-Lite / 3.8 Flash | https://ai.google.dev/gemini-api/docs/changelog | 2026-10-20 |
-| DeepSeek V4 line (2026): V4-Pro (1.6T, `deepseek-v4-pro`) and V4.1-Flash (`deepseek-flash`); `deepseek-chat`/`deepseek-reasoner` retired 2026-07-24; R2 unreleased as of Oct 2026 | https://api-docs.deepseek.com/updates | 2026-10-20 |
+| All 15 portfolio projects implemented with offline-tested code (01 extractor 14 tests, 02 hybrid RAG 15, 03 MCP guard 11, 04 data-entry 7, 05 research pipeline 4, 06 voice session 4, 07 eval refinement 4, 08 routing proxy 3, 09 deploy config 4, 10 episodic memory 4, 11 code graphrag 4, 12 red-team harness 4, 13 long-horizon 5, 14 multimodal 5, 15 IR autopilot 4) | local pytest sweeps, 2026-11-26 | 2026-12-07 |
+| Interview-prep track added: docs/interview-prep/ (README + 11 topic Q&A + 4 system-design walkthroughs) | docs/interview-prep/ | 2026-12-07 |
+| OpenAI GPT-6 family current: Astra ($10/$1/$50 per 1M in/cached/out), Sol and 6.1 Sol ($2/$10), Luna ($0.10/$0.50), 1.05M-token context | https://developers.openai.com/api/docs/pricing | 2026-12-07 |
+| OpenAI GPT-5.6 line still served: Sol ($4/$20, promotional), Terra ($2/$12), Luna ($0.20/$1.20); GPT-5.5 ($5/$30); GPT-5.4 ($2.50/$15); GPT-5.5 Pro ($30/$180) | https://developers.openai.com/api/docs/pricing | 2026-12-07 |
+| OpenAI Batch API is 50% off input and output; cached input priced separately per model | https://developers.openai.com/api/docs/pricing | 2026-12-07 |
+| OpenAI open-weight models gpt-oss-120b and gpt-oss-20b released August 5, 2025 (Apache-2.0) | https://openai.com/index/introducing-gpt-oss/ | 2026-12-07 |
+| OpenAI o-series (o1, o3, o4-mini) superseded within the GPT-5.x/6 thinking lines; o3 sunset in 2025 | https://developers.openai.com/codex/whats-new/ | 2026-12-07 |
+| Anthropic Claude Opus 5.5 released September 22, 2026 ($4/$20 per 1M in/out; cache reads $0.20) | https://www.anthropic.com/claude-opus-5-5 | 2026-12-07 |
+| Anthropic Claude Sonnet 5.5 released September 28, 2026 ($2/$10; cache reads $0.20; 1M context) | https://www.anthropic.com/claude-sonnet-5-5 | 2026-12-07 |
+| Anthropic Claude Haiku 5.5 released October 7, 2026 ($0.10/$0.50 up to 100K tokens, then $0.50/$2.50; effort parameter) | https://www.anthropic.com/claude-haiku-5-5 | 2026-12-07 |
+| Anthropic prompt caching: cache writes 1.25x base (5 min) or 2x (1 hour); cache reads 0.1x; Batch API 50% off | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | 2026-12-07 |
+| Google Gemini 3.8 Flash ($0.75/$3.75), 3.5 Flash-Lite ($0.30/$2.50), 3.1 Pro Preview ($2/$12; $4/$18 beyond 200K) | https://ai.google.dev/gemini-api/docs/pricing | 2026-12-07 |
+| Google limited new-project access to Gemini 2.5 (Sept 18, 2026); directs new projects to 3.5 Flash-Lite / 3.8 Flash | https://ai.google.dev/gemini-api/docs/changelog | 2026-12-07 |
+| DeepSeek V4 line (2026): V4-Pro (1.6T, `deepseek-v4-pro`) and V4.1-Flash (`deepseek-flash`); `deepseek-chat`/`deepseek-reasoner` retired 2026-07-24; R2 unreleased as of Oct 2026 | https://api-docs.deepseek.com/updates | 2026-12-07 |
 | Meta Llama 4 family (Scout, Maverick; Behemoth preview-only) | https://llama.meta.com/llama4/ | 2026-12-07 |
-| Open-weight ecosystem (per vLLM model roster, Oct 2026): Qwen 3.5–3.8, GLM-5.x, Kimi K3/K2.x, MiniMax M3, Mistral Small 4 / Large 3 / Medium 3.5, Gemma 4, Nemotron 3 | https://vllm.ai/ | 2026-10-20 |
+| Open-weight ecosystem (per vLLM model roster, Oct 2026): Qwen 3.5–3.8, GLM-5.x, Kimi K3/K2.x, MiniMax M3, Mistral Small 4 / Large 3 / Medium 3.5, Gemma 4, Nemotron 3 | https://vllm.ai/ | 2026-12-07 |
 
 ## Realtime & voice
 
