@@ -90,6 +90,13 @@ def maybe_summarize(history: list[dict], threshold: int = 20) -> list[dict]:
             *old,
         ],
     )
+    return resp
+```
+
+The format step turns the structured summary into a compact context block — structured output, not prose, so a missing decision shows up as an empty list:
+
+```python
+def format_summary(resp) -> list[dict]:
     import json
     s = json.loads(resp.choices[0].message.content)
     summary_block = (
@@ -102,6 +109,8 @@ def maybe_summarize(history: list[dict], threshold: int = 20) -> list[dict]:
 
     return [system, {"role": "user", "content": summary_block}, *recent]
 ```
+
+Back in `maybe_summarize`: `history = [system, {"role": "user", "content": format_summary(resp)}, *recent]`.
 
 Design points: structured output (not prose) so a missing decision is visible as an empty list, cheap-tier model (the summarizer runs constantly), and the summary is *inserted as a user-role block* — never merged into the system prompt, which would break the cache prefix.
 
