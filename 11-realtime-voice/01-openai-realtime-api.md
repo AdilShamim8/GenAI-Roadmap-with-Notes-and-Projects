@@ -69,25 +69,28 @@ async def realtime_conversation():
             }
         }))
 
-        # Send audio (from mic)
-        async def send_audio():
-            async for chunk in mic_audio_stream():
-                await ws.send(json.dumps({
-                    "type": "input_audio_buffer.append",
-                    "audio": base64.b64encode(chunk).decode(),
-                }))
+        # With the session configured, pump audio both ways:
+        await asyncio.gather(send_audio(ws), receive(ws))
+```
 
-        # Receive responses
-        async def receive():
-            async for msg in ws:
-                event = json.loads(msg)
-                if event["type"] == "response.audio.delta":
-                    speaker.play(base64.b64decode(event["delta"]))
-                elif event["type"] == "input_audio_buffer.speech_started":  # barge-in
-                    await ws.send(json.dumps({"type": "response.cancel"}))
-                    speaker.stop()  # user interrupted
+`send_audio` streams mic chunks into the input buffer; `receive` plays response deltas and honors barge-in:
 
-        await asyncio.gather(send_audio(), receive())
+```python
+async def send_audio(ws):
+    async for chunk in mic_audio_stream():
+        await ws.send(json.dumps({
+            "type": "input_audio_buffer.append",
+            "audio": base64.b64encode(chunk).decode(),
+        }))
+
+async def receive(ws):
+    async for msg in ws:
+        event = json.loads(msg)
+        if event["type"] == "response.audio.delta":
+            speaker.play(base64.b64decode(event["delta"]))
+        elif event["type"] == "input_audio_buffer.speech_started":  # barge-in
+            await ws.send(json.dumps({"type": "response.cancel"}))
+            speaker.stop()  # user interrupted
 ```
 
 ### Transports
