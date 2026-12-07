@@ -101,6 +101,18 @@ def search_docs(query: str) -> list:
 - ❌ **Ad-hoc attribute names.** Follow GenAI semantic conventions; portability is the point.
 - ❌ **Unverified context propagation.** A fragmenting trace pipeline fails silently.
 
+## Decision framework
+
+| Question | Rule |
+|----------|------|
+| Which telemetry standard? | OTel/OpenInference semantic conventions — vendor-neutral, exportable to Phoenix, Langfuse, and any APM |
+| LangSmith or OTel? | LangSmith for velocity while vendor-neutral export isn't a requirement; OTel the moment lock-in matters |
+| What breaks observability in practice? | Incomplete trees and unattributed spans — not the tool. A trace must be the *complete* request tree |
+| Minimum attributes per LLM span? | model, prompt_template_id + version, token counts (in/out/cached), cost, latency — plus tool name and args hash on tool spans |
+| Sampling strategy? | Head-sample errors at 100%, success at 1–5%; never sample away the slow tail |
+
+What you're buying is *causality* — "which of the 12 calls went wrong, and what did each see?" A collection of per-call logs can't answer it; a complete span tree with full attributes can. Instrument with a GenAI-native library (OpenLLMetry/OpenInference) rather than hand-rolled spans — the semantic conventions are the standard's real value.
+
 ## References
 
 - [OpenTelemetry for LLMs (OpenLLMetry)](https://github.com/traceloop/openllmetry) — verified 2026-10-20
