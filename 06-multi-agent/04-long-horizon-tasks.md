@@ -107,6 +107,17 @@ with PostgresSaver.from_conn_string("postgresql://...") as checkpointer:
 - ❌ **Critic reading the worker's full history.** Fresh eyes catch drift; inherited context doesn't.
 - ❌ **Synchronous UX on an async process.** The contract is notifications, not a spinner.
 
+## Decision framework
+
+| Property of the task | Architecture |
+|----------------------|--------------|
+| < 15 min, linear | Single agent + iteration cap; skip the machinery |
+| 15 min – 2 h, decomposable | Queue + workers + checkpoint store; critic per milestone |
+| Multi-hour, high stakes | Full stack: planner, checkpointed workers, critic gates, human escalation, budget circuit breaker |
+| Resumability required | Checkpoint after every *paid* step; resume re-primes context — resuming is not free, budget it |
+
+Steal the classical counterparts on purpose: WAL/saga for recovery, normalization/archival for state, circuit breakers/quota for cost, shift-handover reports for oversight. Then spend your new engineering where there is no classical analog: **soft failures**. A worker that confidently took the wrong branch raises nothing — critics and eval hooks at milestones are how drift is caught before it compounds into a subtly corrupted final artifact.
+
 ## References
 
 - [LangGraph: Long-running agents](https://docs.langchain.com/oss/python/langgraph/persistence) — verified 2026-10-20
