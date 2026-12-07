@@ -112,6 +112,16 @@ def maybe_eval(query: str, response: str, context: str, route: str):
 - ❌ **Sampling after filters.** Silent guardrail blocks become invisible; sample pre-filter.
 - ❌ **Judges only, no user signals.** Rubric-good ≠ experience-good; correlate both.
 
+## Decision framework
+
+| Signal you need | Where it comes from |
+|-----------------|---------------------|
+| Regressions on known cases | Offline: golden dataset + assertions + judge, gated in CI pre-merge |
+| Drift, new failure modes, distribution shift | Online: sample 1–5% of traffic, judge with LLM-rubric, budgeted |
+| Whether the golden set represents reality | The offline/online score *gap* — a growing gap means the golden set is drifting from traffic |
+
+Operational defaults: offline evals run on every PR (predictable cost, fast assertions first, judge on a sample); online evals run continuous with a spend cap and alerts on metric deltas, not absolute thresholds. Feed online failures back into the golden set — that's the loop closing. Skipping either side is malpractice: offline-only ships your imagination's failures, online-only learns regressions the hard way, from users.
+
 ## References
 
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) — verified 2026-10-20
