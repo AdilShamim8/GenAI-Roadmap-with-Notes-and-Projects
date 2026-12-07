@@ -91,6 +91,20 @@ The instructions encode the three mitigations: restate (anti-drift), cap (anti-l
 - ❌ **Treating "insufficient evidence" as a failure.** It's the correct answer when true — punishing it teaches the model to fabricate.
 - ❌ **Evaluating only end answers.** Log and review the *trace*: query reformulations and sufficiency decisions are where agentic RAG debugging happens.
 
+## Decision framework
+
+Route by question shape, don't default:
+
+| Question shape | Route to |
+|----------------|----------|
+| Single-fact lookup, known vocabulary | Naive RAG (agentic buys 3–10x cost for nothing) |
+| Multi-hop (compare X and Y, then conclude) | Agentic RAG with hard iteration cap (3) |
+| Ambiguous/underspecified questions | Clarify-then-retrieve, or one reformulation pass |
+| First retrieval misses often (vocabulary mismatch) | Fix hybrid search first (`03-hybrid-search.md`) — agentic loops amplify a weak retriever's cost, not its recall |
+| Corpus may lack the answer | Agentic with "insufficient evidence" as a valid output + retrieval grading (CRAG pattern) |
+
+Guardrails that keep the loop honest: restate the original question each cycle (prevents query drift), hard-cap retrievals (self-decided termination is a coin flip), and evaluate the *route* decision too — if 90% of traffic resolves in one retrieval, the router should say so. Measure cost-per-resolved-question, not answer quality alone; the 30–100% recall win is real but so is the 3–10x bill.
+
 ## References
 
 - [Corrective RAG (CRAG)](https://arxiv.org/abs/2401.15884) — verified 2026-10-20
