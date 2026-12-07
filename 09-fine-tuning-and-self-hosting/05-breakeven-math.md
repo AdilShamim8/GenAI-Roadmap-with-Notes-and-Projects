@@ -6,7 +6,7 @@
 
 "Should we self-host?" is one of the most common questions in 2026 GenAI engineering. The answer is almost always "not yet" — but only rigorous math tells you when "yet" arrives. The expert framing: this is a *capacity-planning* decision, not a cost decision. The real trade is fixed-cost-plus-ops (self-host) vs variable-cost-per-token (API) — a classic make-vs-buy whose answer flips with *volume and utilization*, and whose biggest term (ops) is the one spreadsheets forget.
 
-## The formula
+## Core concepts: the formula
 
 ```text
 monthly_self_host = gpu_hourly_cost × 730 × num_gpus + ops_overhead
