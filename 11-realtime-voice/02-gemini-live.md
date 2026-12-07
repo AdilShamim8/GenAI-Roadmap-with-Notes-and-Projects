@@ -88,6 +88,18 @@ Live sessions can run long — an ambient assistant hears *hours* of audio. Gemi
 - ❌ **DSP mode for conversational products.** The latency and prosody gap is the product; don't save 60% to ship the wrong experience.
 - ❌ **Unbounded ambient sessions.** Use the context-management signals; compact at natural boundaries.
 
+## Decision framework
+
+| Driver | Choice |
+|--------|--------|
+| Voice + camera use cases (show the agent what you're seeing) | Gemini Live — realtime multimodal in *and* out is the modality surface |
+| Mid-conversation visual output (charts, diagrams) | Live can *show*; OpenAI Realtime speaks |
+| Android-first clients | Live — shortest audio path via device-stack integration |
+| Google Cloud / Vertex shop | Live — native auth, quotas, observability vs another vendor relationship |
+| Cross-platform, audio-only | Either; OpenAI Realtime's per-audio-minute pricing is simpler to budget |
+
+The vendor is the last dimension to consider: the decision drivers are modality surface, client platform, and cloud gravity, in that order. If nothing pulls you to Live's multimodal/Android/Google strengths, plain realtime audio with either vendor is a coin flip on pricing model (per audio minute vs per token + per audio second).
+
 ## References
 
 - [Gemini Live API](https://ai.google.dev/gemini-api/docs/live) — verified 2026-10-20
