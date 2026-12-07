@@ -131,6 +131,19 @@ Mapped to the taxonomy: mitigations 1 targets the *evasion* layer; 2 targets the
 - ❌ **Egress paths for every tool "just in case."** Every open channel is exfiltration ROI; default-deny.
 - ❌ **Text-only filters on multimodal inputs.** Each modality is a bypass channel.
 
+## Decision framework
+
+Classify by position (who controls the channel) × goal (what the payload wants), then apply the matching highest-leverage mitigation:
+
+| Position | Highest-leverage mitigation |
+|----------|------------------------------|
+| Direct (user is the attacker) | Threat-model by blast radius: severity scales with what the compromised session can *do* — capability scoping, not payload cleverness |
+| Indirect (third-party content in the retrieval path) | Treat retrieved content as untrusted *data*: privilege separation, output filters, provenance |
+| Tool output (poisoned server/supply chain) | Schema-validate tool outputs, version-pin servers, diff against declared schemas |
+| Inter-agent (confused deputy) | Per-agent authorization on every tool call — an agent never inherits its caller's privileges |
+
+There is no complete defense; the goal is layered mitigation with the strongest layer at the position your threat model says is live. In a B2C chatbot, direct injection is a support problem; in a system where sessions trigger financial actions, every position is a funds-loss problem. Budget mitigation by blast radius, not by attack novelty.
+
 ## References
 
 - [OWASP LLM Top 10](https://genai.owasp.org/) — verified 2026-10-20
