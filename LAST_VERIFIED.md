@@ -84,8 +84,8 @@
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
 | US AI engineer pay (visa-wage filings, Jul 2025–Jun 2026): median base $134,971 (middle half $109,806–$172,802) across 534 certified filings / 362 employers; by worksite: San Francisco $202,851, NYC $190,000, California $186,780, Texas $113,000 (excludes senior/staff/lead titles) | https://zelcast.com/writing/ai-engineer-salary | 2026-12-07 |
-| Levels.fyi AI engineer median base ~$211K (Big Tech skew); OpenAI median total comp ~$795K | https://www.levels.fyi/t/software-engineer/focus/ai-engineer | 2026-10-20 |
-| Robert Half 2026: AI/ML roles took the largest 2026 starting-salary gains of any tech specialty (+4.1%) | https://www.pin.com/blog/ai-compensation-salary-guide | 2026-10-20 |
+| Levels.fyi AI engineer median base ~$211K (Big Tech skew); OpenAI median total comp ~$795K | https://www.levels.fyi/t/software-engineer/focus/ai-engineer | 2026-12-07 |
+| Robert Half 2026: AI/ML roles took the largest 2026 starting-salary gains of any tech specialty (+4.1%) | https://www.pin.com/blog/ai-compensation-salary-guide | 2026-12-07 |
 
 ## Re-verification protocol
 
