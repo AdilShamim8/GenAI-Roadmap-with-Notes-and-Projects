@@ -43,8 +43,9 @@ def bpe(corpus: list[list[str]], budget: int) -> list[list[str]]:
 # --- self-test ---
 corpus = [list("low"), list("low"), list("lower"), list("newest")]
 out = bpe(corpus, 3)
-assert ["lo", "w"] in out           # 'lo' merged first (most frequent pair)
-assert sum("l" in w for w in out) == 1  # only 'lower' keeps a bare 'l'
+assert out[0] == ["low"] and out[1] == ["low"]      # merges: lo -> low -> lowe
+assert out[2] == ["lowe", "r"]                        # 3rd merge caught 'low'+e
+assert out[3] == list("newest")                       # no pair reaches count 2
 print("all asserts passed")
 ```
 
