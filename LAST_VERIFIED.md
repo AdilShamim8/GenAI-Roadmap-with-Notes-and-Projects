@@ -90,6 +90,6 @@
 ## Re-verification protocol
 
 1. Every month, a GitHub Action opens a "Re-verify claims" issue.
-2. Maintainers walk through this file, click each source, and update the `Last verified` date.
+2. Maintainers walk through this file, click each source, and update the `Last verified` date. Run `python scripts/check_claims.py --verbose` first to surface dead sources, then spot-check the rest by hand.
 3. Any claim whose source is dead or contradicted must be fixed in a follow-up PR within 7 days.
 4. The `LAST_VERIFIED` badge in the README is updated to the most recent verification date.
