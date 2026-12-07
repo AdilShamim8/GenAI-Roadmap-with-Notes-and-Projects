@@ -12,7 +12,7 @@ The interview math AI engineers actually get asked. Each file here is a deep-div
 
 ## The whiteboard derivation they ask for
 
-"Derive the cost of attention for sequence length n." → QKᵀ is n×n×d — quadratic in sequence length, the origin of the context-window story: attention compute grows with the square, KV-cache *memory* grows linearly per token per layer per head, and every context-engineering topic in [`02-context-engineering/`](../../02-context-engineering/README.md) exists because of these two curves. Connect the math to the product budget and you've passed the question.
+"Derive the cost of attention for sequence length n." → QKᵀ is n×n×d — quadratic in sequence length, the origin of the context-window story: attention compute grows with the square, KV-cache *memory* grows linearly per token per layer per head, and every context-engineering topic in [`02-context-engineering/`](../../../02-context-engineering/01-context-budgeting.md) exists because of these two curves. Connect the math to the product budget and you've passed the question.
 
 ## Study order
 
