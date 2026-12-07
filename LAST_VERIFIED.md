@@ -52,11 +52,11 @@
 
 | Claim | Source URL | Last verified |
 |-------|------------|---------------|
-| vLLM v0.30.0 (Sept 22, 2026); Python 3.10+ (3.12 recommended) | https://github.com/vllm-project/vllm/releases | 2026-10-20 |
-| Hugging Face TGI repository archived (2025); vLLM/SGLang are the maintained OSS paths | https://github.com/huggingface/text-generation-inference | 2026-10-20 |
-| SGLang | https://github.com/sgl-project/sglang | 2026-10-20 |
-| llama.cpp moved to the ggml-org organization | https://github.com/ggml-org/llama.cpp | 2026-10-20 |
-| E2B code sandbox | https://e2b.dev/ | 2026-10-20 |
+| vLLM v0.30.0 (Sept 22, 2026); Python 3.10+ (3.12 recommended) | https://github.com/vllm-project/vllm/releases | 2026-12-07 |
+| Hugging Face TGI repository archived (2025); vLLM/SGLang are the maintained OSS paths | https://github.com/huggingface/text-generation-inference | 2026-12-07 |
+| SGLang | https://github.com/sgl-project/sglang | 2026-12-07 |
+| llama.cpp moved to the ggml-org organization | https://github.com/ggml-org/llama.cpp | 2026-12-07 |
+| E2B code sandbox | https://e2b.dev/ | 2026-12-07 |
 
 ## Evals & observability
 
