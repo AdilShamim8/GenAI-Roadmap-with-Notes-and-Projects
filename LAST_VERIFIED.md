@@ -87,7 +87,19 @@
 | Levels.fyi AI engineer median base ~$211K (Big Tech skew); OpenAI median total comp ~$795K | https://www.levels.fyi/t/software-engineer/focus/ai-engineer | 2026-12-07 |
 | Robert Half 2026: AI/ML roles took the largest 2026 starting-salary gains of any tech specialty (+4.1%) | https://www.pin.com/blog/ai-compensation-salary-guide | 2026-12-07 |
 
+
+## Eval datasets catalog
+
+| Claim | Source URL | Last verified |
+|-------|------------|---------------|
+| Eval datasets catalog (BEIR, SciFact, HotpotQA, MS MARCO, TruthfulQA, HumanEval, simple-evals, Chatbot Arena) — every URL in 07-evals/07-real-datasets.md answered HTTP 200 | https://github.com/beir-cellar/beir | 2026-12-07 |
 ## Re-verification protocol
+
+1. Every month, a GitHub Action opens a "Re-verify claims" issue.
+2. Maintainers walk through this file, click each source, and update the `Last verified` date. Run `python scripts/check_claims.py --verbose` first to surface dead sources, then spot-check the rest by hand.
+3. Any claim whose source is dead or contradicted must be fixed in a follow-up PR within 7 days.
+4. The `LAST_VERIFIED` badge in the README is updated to the most recent verification date.
+
 
 1. Every month, a GitHub Action opens a "Re-verify claims" issue.
 2. Maintainers walk through this file, click each source, and update the `Last verified` date. Run `python scripts/check_claims.py --verbose` first to surface dead sources, then spot-check the rest by hand.
