@@ -111,6 +111,19 @@ TRL's trainer signatures move (e.g. `tokenizer=` → `processing_class=`, argume
 - ❌ **Same-family synthetic preference pairs.** You'll train self-preference, not user preference.
 - ❌ **Narrow evals.** Forgetting strikes outside your target task; measure breadth.
 
+## Decision framework
+
+| Goal | Technique |
+|------|-----------|
+| Style/format/behavior adjustment of existing capabilities | LoRA, r=8–16, q_proj/v_proj |
+| Domain adaptation (new vocabulary, deeper knowledge of your field) | LoRA, r=32–64, add k_proj/o_proj + MLP projections |
+| Adding genuinely new high-rank information (new language, new modality) | Not LoRA's deal — higher rank approaches full-FT compute; consider full fine-tune or rethink |
+| Alignment to preferences (tone, refusals, helpfulness) | DPO (or ORPO when you want no reference model and lower cost) |
+| Consumer-GPU budget only | QLoRA — accept slight quality loss, get 1-GPU training |
+| Task capability (output format, tool calls) | SFT via LoRA; preference tuning only after SFT-style data stops improving |
+
+Two rules: `lora_alpha ≈ 2r` is the convention; and rank is the binding constraint — if the fine-tune needs to add high-rank information, the savings stop applying no matter how clever the adapter. Sequence SFT-then-preference (DPO after LoRA-SFT), never preference-only from a raw base.
+
 ## References
 
 - [LoRA](https://arxiv.org/abs/2106.09685) — verified 2026-10-20
