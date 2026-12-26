@@ -76,6 +76,7 @@
 - [E2B](https://e2b.dev/)
 - [Modal](https://modal.com/)
 - [Daytona](https://www.daytona.io/)
+- [Depot Sandboxes](https://depot.dev/docs/sandboxes/overview) — Managed Linux microVMs for code, tests, and agents; worth a look when the agent needs Docker or ARM64.
 
 ## Browser automation
 
