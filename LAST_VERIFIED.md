@@ -57,6 +57,7 @@
 | SGLang | https://github.com/sgl-project/sglang | 2026-12-07 |
 | llama.cpp moved to the ggml-org organization | https://github.com/ggml-org/llama.cpp | 2026-12-07 |
 | E2B code sandbox | https://e2b.dev/ | 2026-12-07 |
+| Depot Sandboxes: managed Linux microVMs on x86-64 or ARM64, Docker supported | https://depot.dev/docs/sandboxes/overview | 2026-12-26 |
 
 ## Evals & observability
 
