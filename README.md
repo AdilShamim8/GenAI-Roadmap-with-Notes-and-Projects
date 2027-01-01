@@ -153,3 +153,8 @@ If this roadmap helps you, star it. Stars keep the project maintained.
 <br/>
 ⭐ <strong>If this repository helped you, consider giving it a star!</strong> ⭐
 </div>
+
+
+## Developer tools
+
+[<img src="https://appjet.ai/assets/brand/appjet-logo-512.png" alt="AppJet" width="48">](https://appjet.ai)
